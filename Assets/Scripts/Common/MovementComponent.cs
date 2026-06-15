@@ -28,4 +28,9 @@ public class MovementComponent
         localScale.x *= -1;
         handEntity.transform.localScale = localScale;
     }
+    public void Jump()
+    {
+        rb.linearVelocity = new Vector3(rb.linearVelocity.x, 0f, 0f); //reset it to ensure same jump always
+        rb.AddForce(Vector3.up * handEntity.VerticalSpeed, ForceMode2D.Impulse);
+    }
 }
