@@ -8,10 +8,7 @@ public class Archer : Enemy
     private float dashCd = 5f;
     private bool canDash;
 
-    public Archer(GameObject arrow)
-    {
-        this.arrow = arrow;
-    }
+    
     protected override void Update()
     {
         base.Update();
@@ -28,11 +25,20 @@ public class Archer : Enemy
         {
             this.GetComponent<Rigidbody2D>().AddForce(Vector2.left * 20f, ForceMode2D.Impulse);
         }
+        else
+        {
+            this.GetComponent<Rigidbody2D>().AddForce(Vector2.left * -20f, ForceMode2D.Impulse);
+        }
     }
 
     public override void Attack()
     {
         base.Attack();
+        if(canAttack)
+        {
+            GameObject arrowSpawned = Instantiate(arrow, transform.position, Quaternion.identity);
+            arrowSpawned.GetComponent<Arrow>().SetTarget(player.transform);
+        }
     }
     
     private IEnumerator DashCd()

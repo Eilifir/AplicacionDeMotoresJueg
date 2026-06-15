@@ -5,6 +5,7 @@ public abstract class Entity : MonoBehaviour
     [SerializeField] protected float speed;
     [SerializeField] private float damageCd;
     [SerializeField] private float attackCdTimer;
+    [SerializeField] protected float verticalSpeed;
     bool canTakeDamage = true;
     protected bool canAttack = true;
 
@@ -13,6 +14,7 @@ public abstract class Entity : MonoBehaviour
     // TODO: protected HealthComponent healthComp;
 
     public float Speed => speed;
+    public float VerticalSpeed => verticalSpeed;
 
     public virtual void TakeDamage(float damageTaken) 
     { 
@@ -45,5 +47,6 @@ public abstract class Entity : MonoBehaviour
     {
         canAttack = false;
         yield return new WaitForSeconds(attackCdTimer);
+        canAttack = true;
     }
 }

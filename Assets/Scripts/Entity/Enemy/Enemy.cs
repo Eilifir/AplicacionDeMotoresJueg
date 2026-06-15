@@ -32,14 +32,21 @@ public class Enemy : Entity
     }
     protected virtual void Update()
     {
-	if(playerDetector.IsPlayerInRange(transform.position) && currentState != EnemyState.Attack)
+    Vector2 origin = transform.position;
+    if (playerDetector.IsPlayerInRange(origin) && currentState != EnemyState.Attack)
         	currentState = EnemyState.Chase;
-    	switch(currentState)
+    else if (!playerDetector.IsPlayerInRange(origin))
+    {
+        currentState = EnemyState.Patrol;
+    }
+    
+    switch (currentState)
     	{
         	case EnemyState.Patrol: Patrol(); break;
         	case EnemyState.Chase: Chase(); break;
         	case EnemyState.Attack: Attack(); break;
     	}
+
     }
 
     public override void Attack()
@@ -48,14 +55,6 @@ public class Enemy : Entity
         {
             base.Attack();      //Only used for cd
         }
-        Vector2 origin = transform.position;
-        if (!playerDetector.IsPlayerInRange(origin))
-        {
-            currentState = EnemyState.Patrol;
-            return;
-        }
-        else
-            currentState = EnemyState.Chase;
     }
 
     public override void Die()
