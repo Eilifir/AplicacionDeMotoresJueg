@@ -1,0 +1,31 @@
+using UnityEngine;
+public class BoundsDetector
+{
+    //-----------Variables-----------//
+    private float rayDistance;
+    private LayerMask groundLayer;
+    private LayerMask wallLayer;
+    private float edgeOffset;
+
+    #region Constructor
+    public BoundsDetector(float rayDistance, LayerMask groundLayer, float edgeOffset, LayerMask wallLayer) 
+    { 
+	this.rayDistance = rayDistance;
+	this.groundLayer = groundLayer;
+	this.edgeOffset = edgeOffset;
+	this.wallLayer = wallLayer;
+    }
+    #endregion
+
+    public bool IsWallAhead(Vector2 origin, Vector2 direction)
+    {
+    	RaycastHit2D hit = Physics2D.Raycast(origin, direction, rayDistance, wallLayer);
+    	return hit.collider != null;
+    }
+    public bool IsGroundAhead(Vector2 origin, Vector2 direction)
+    {
+    	Vector2 edgeOrigin = origin + direction * edgeOffset;
+    	RaycastHit2D hit = Physics2D.Raycast(edgeOrigin, Vector2.down, rayDistance, groundLayer);
+    	return hit.collider != null;
+    }
+}

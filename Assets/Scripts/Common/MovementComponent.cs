@@ -1,0 +1,31 @@
+﻿using UnityEngine;
+
+public class MovementComponent
+{
+    //-----------Reference----------//
+    private Rigidbody2D rb;
+    private Entity handEntity;
+    private bool isFacingRight = true;
+
+    public MovementComponent(Rigidbody2D rb, Entity entity) 
+    {
+	this.rb = rb;
+	handEntity = entity; 
+    }
+
+    public void Move(Vector2 direction) 
+    {
+        rb.linearVelocity = direction * handEntity.Speed;
+        if (direction.x > 0f && !isFacingRight)
+            Flip();
+        else if (direction.x < 0f && isFacingRight)
+            Flip();
+    }
+    private void Flip()
+    {
+        isFacingRight = !isFacingRight;
+        Vector3 localScale = handEntity.transform.localScale;
+        localScale.x *= -1;
+        handEntity.transform.localScale = localScale;
+    }
+}

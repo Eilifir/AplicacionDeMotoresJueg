@@ -1,0 +1,49 @@
+﻿using UnityEngine;
+using System.Collections;
+public abstract class Entity : MonoBehaviour
+{
+    [SerializeField] protected float speed;
+    [SerializeField] private float damageCd;
+    [SerializeField] private float attackCdTimer;
+    bool canTakeDamage = true;
+    protected bool canAttack = true;
+
+    protected MovementComponent moveComp;
+    // TODO: protected CombatComponent combatComp;
+    // TODO: protected HealthComponent healthComp;
+
+    public float Speed => speed;
+
+    public virtual void TakeDamage(float damageTaken) 
+    { 
+	if(canTakeDamage)
+	{
+		//TODO HealthComponent.TakeDamage(damageTaken);
+		StartCoroutine(CdCountdown());
+	}
+    }
+    public virtual void Die() 
+    {
+	//do later with an Ienumerator the animations
+ 	Destroy(gameObject);
+    }
+
+    public virtual void Attack() 
+    {
+        StartCoroutine(AttackCd());
+	    //do later the animations with an Ienumerator
+ 	    //TODO: combatComp.TryAttack();
+    }
+
+    private IEnumerator CdCountdown() 
+    { 
+	canTakeDamage = false;
+	yield return new WaitForSeconds(damageCd);
+	canTakeDamage = true;
+    }
+    private IEnumerator AttackCd()
+    {
+        canAttack = false;
+        yield return new WaitForSeconds(attackCdTimer);
+    }
+}
