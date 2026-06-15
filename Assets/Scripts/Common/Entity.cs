@@ -45,5 +45,6 @@ public abstract class Entity : MonoBehaviour
     {
         canAttack = false;
         yield return new WaitForSeconds(attackCdTimer);
+        canAttack = true;
     }
 }
