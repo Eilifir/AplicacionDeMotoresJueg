@@ -1,0 +1,31 @@
+
+using UnityEngine;
+
+public class CombatCollision : MonoBehaviour
+{
+    private Weapon _parentWeapon;
+    private bool _fromPlayer;
+
+
+
+    public void Inittialize(Weapon _weapon , bool fromWho , float TimeAlive = 10.0f)
+    {
+        _parentWeapon = _weapon;
+        _fromPlayer = fromWho;
+        Destroy(this.gameObject, TimeAlive);
+    }
+
+
+    private void OnCollisionEnter2D(Collision2D collision)
+    {
+        // Medio rara la logica pero se chequea si es del jugador y collisiona con el jugador se cancela
+        // Lo mismo por si es que viene de un enemigo y le pega a otro enemigo
+        if (!_fromPlayer && collision.gameObject.CompareTag("Enemy")) return;
+        else if (_fromPlayer && collision.gameObject.CompareTag("Player")) return;
+
+        collision.gameObject.GetComponent<Entity>().TakeDamage(_parentWeapon.Damage);
+
+    }
+
+    
+}

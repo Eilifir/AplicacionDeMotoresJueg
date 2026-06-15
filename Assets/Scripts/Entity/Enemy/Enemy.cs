@@ -24,11 +24,13 @@ public class Enemy : Entity
 
     protected void Start() 
     {
-	rb = GetComponent<Rigidbody2D>();
+        healthComp = GetComponent<HealtComponent>();
+        rb = GetComponent<Rigidbody2D>();
 	moveComp = new MovementComponent(rb, this);
 	boundDetection = new BoundsDetector(rayDistance, groundLayer, edgeOffset, wallLayer);
 	//player = GameHandler.Instance.GetPlayer();
 	playerDetector = new PlayerDetector(detectionRange, player, wallLayer, playerLayer, attackRange);
+    
     }
     protected virtual void Update()
     {
