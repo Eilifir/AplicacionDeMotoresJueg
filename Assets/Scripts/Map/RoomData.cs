@@ -12,6 +12,7 @@ public class RoomData : ScriptableObject
     public bool exitRight;
     public bool isVisited;
     public Vector2Int gridPosition;
+    public int areaIndex;
     List<Enemy> enemies;
     //TODO List<Spawner> spawners;
 }
