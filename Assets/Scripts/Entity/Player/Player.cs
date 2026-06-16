@@ -1,14 +1,58 @@
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 public class Player : Entity
 {
+    //---------------------Weapons---------------------//
+    private enum Weapons { Sword, Bow}
+    private Weapons weapon;
+    //--------------------Variables--------------------//
+    [SerializeField] private float jumpStrength;
+    [SerializeField] private bool hasDoubleJump;
+    //------------------Input Actions------------------//
+    [SerializeField] private InputActionReference horizontal;
+    [SerializeField] private InputActionReference jump;
+    [SerializeField] private InputActionReference attackInput;
+    [SerializeField] private InputActionReference changeWeapon;
+    //--------------------References-------------------//
+    [SerializeField] private Transform groundCheck;
+    private InputComponent inputComp;
+    private Rigidbody2D rb;
+    private InputActions actions;
+
+    private void Start()
+    {
+        actions.horizontal = horizontal;
+        actions.jump = jump;
+        actions.attackInput = attackInput;
+        actions.changeWeapon = changeWeapon;
+        rb = GetComponent<Rigidbody2D>();
+        moveComp = new MovementComponent(rb,this);
+        inputComp = new InputComponent(this, actions, moveComp);
+    }
+    private void Update()
+    {
+        inputComp.GetInputs();
+    }
+    public override void Attack()
+    {
+        base.Attack();
+        //TODO call attack component
+    }
+    
 
     public bool IsAttacking()
     {
+        if(!canAttack) { return true; }
         return false;
     }
     public bool IsGrounded()
     {
+        Collider2D[] hits = Physics2D.OverlapCircleAll(groundCheck.position, 0.2f);
+        foreach (Collider2D hit in hits)
+        {
+            if(hit.gameObject.CompareTag("Ground")) return true;
+        }
         return false;
     }
 }
