@@ -1,10 +1,17 @@
 using System.Collections.Generic;
 using UnityEngine;
-[CreateAssetMenu(fileName = "MapNode", menuName = "Scriptable Objects/MapNode")]
-public class MapNode : ScriptableObject
+
+public class MapNode
 {
     public RoomData roomData;
     public Vector2Int position;
     public Vector2Int size;
-    public List<RoomData> neighbourRooms;
+    public List<MapNode> neighbourRooms;
+
+    public MapNode(RoomData roomData, Vector2Int position)
+    {
+        this.roomData = roomData;
+        this.position = position;
+        neighbourRooms = new List<MapNode>();
+    }
 }
