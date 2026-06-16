@@ -2,9 +2,17 @@ using UnityEngine;
 
 public class ArrowProyectile : Proyectile
 {
+    
+    
+    
+    // Esto es para debug nomas
     public bool Debug = true;
+    public Weapon arco;
+
+
     private void Start()
     {
-        Init(null, true);
+        
+        if (Debug) Init(arco, true);
     }
 }

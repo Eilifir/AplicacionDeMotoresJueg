@@ -12,7 +12,7 @@ public abstract class Weapon : MonoBehaviour
     [SerializeField]
     protected float _distanceOffset;
 
-    public float Damage { get; }
+    public float Damage =10;
 
     [SerializeField]
     CombatCollision _collisionPrefab;

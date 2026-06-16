@@ -39,6 +39,8 @@ public class Player : Entity
         rb = GetComponent<Rigidbody2D>();
         moveComp = new MovementComponent(rb,this);
         inputComp = new InputComponent(this, actions, moveComp);
+        healthComp = GetComponent<HealtComponent>();
+        combatComp = GetComponent<AdvancedCombatController>();
     }
     private void Update()
     {
@@ -51,11 +53,7 @@ public class Player : Entity
     }
 
     protected AdvancedCombatController CombatComponent;
-    private void Start()
-    {
-        healthComp = GetComponent<HealtComponent>();
-        combatComp = GetComponent<AdvancedCombatController>();
-    }
+
     #region Checkeos de "estado"
     public bool IsAttacking()
     {
