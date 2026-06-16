@@ -1,5 +1,5 @@
 using UnityEngine;
-
+//Este script simplemente es para saber hacia donde tiene que ir la flecha o projectil -Fede
 public class Arrow : MonoBehaviour
 {
     Transform target;

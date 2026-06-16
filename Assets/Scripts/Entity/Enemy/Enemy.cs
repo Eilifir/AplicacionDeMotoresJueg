@@ -1,4 +1,16 @@
 ﻿using UnityEngine;
+
+/*---------------------------------------------------*/
+/* Este codigo tiene que encargarse de controlar     */
+/* todo lo relacionado con el enemigo base, es decir */
+/* funciona como el "Player" pero para los enemigos. */
+/* Deberes:                                          */
+/*  -Cambiar de estado                               */
+/*  -Accionar cada estado (tipo que ataque en ataque */
+/*   pesiga en chase, y patrulle en patrol)          */
+/*                                                   */
+/* Persona a cagar a pedos si falla: Fede            */
+/*---------------------------------------------------*/
 public class Enemy : Entity
 {
     //-------------------States----------------------//
@@ -28,7 +40,7 @@ public class Enemy : Entity
 	moveComp = new MovementComponent(rb, this);
 	boundDetection = new BoundsDetector(rayDistance, groundLayer, edgeOffset, wallLayer);
 	player = GameHandler.Instance.GetPlayer();
-	playerDetector = new PlayerDetector(detectionRange, player, wallLayer, playerLayer, attackRange);
+	playerDetector = new PlayerDetector(detectionRange, player, playerLayer, attackRange);
     }
     protected virtual void Update()
     {

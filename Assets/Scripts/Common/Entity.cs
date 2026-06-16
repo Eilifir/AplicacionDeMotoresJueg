@@ -1,5 +1,12 @@
 ﻿using UnityEngine;
 using System.Collections;
+/*---------------------------------------------*/
+/* Este es el codigo que tiene todo lo que     */
+/* haya en comun entre player y enemy, asi no  */
+/* repetimos todo 2 veces                      */
+/*                                             */
+/* -Fede                                       */
+/*---------------------------------------------*/
 public abstract class Entity : MonoBehaviour
 {
     [SerializeField] protected float speed;
