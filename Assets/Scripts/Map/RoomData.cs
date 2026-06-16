@@ -6,10 +6,7 @@ public class RoomData : ScriptableObject
     public enum RoomType { Normal, Boss, Shop, Treasure}
     public RoomType type;
     public GameObject prefab;
-    public bool exitUp;
-    public bool exitDown;
-    public bool exitLeft;
-    public bool exitRight;
+    public List<Door> doors;
     public bool isVisited;
     public Vector2Int gridPosition;
     public int areaIndex;
