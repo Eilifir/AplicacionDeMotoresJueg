@@ -1,5 +1,10 @@
 ﻿using UnityEngine;
-
+/*---------------------------------------------*/
+/* Este es el codigo que se encarga de todo el */
+/* movimineto, tanto del jugador como del      */
+/* enemigo                                     */
+/* -Fede                                       */
+/*---------------------------------------------*/
 public class MovementComponent
 {
     //-----------Reference----------//

@@ -1,4 +1,10 @@
 using UnityEngine;
+/*------------------------------------------------*/
+/* El deber de este codigo es determinar si hay   */
+/* una pared enfrente o si se acaba el suelo      */
+/*                                                */
+/* Persona a cagar a pedos si se rompe algo: Fede */
+/*------------------------------------------------*/
 public class BoundsDetector
 {
     //-----------Variables-----------//

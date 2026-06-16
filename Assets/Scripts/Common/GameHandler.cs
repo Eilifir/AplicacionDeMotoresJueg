@@ -1,5 +1,7 @@
 using UnityEngine;
 using UnityEngine.SceneManagement;
+//Practicamente se explica solo, pero basicamente es una forma de poder agarrar al player sin usar Find object y poder resetar escena
+
 
 public class GameHandler : MonoBehaviour
 {

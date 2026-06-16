@@ -1,8 +1,17 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
-
+/*------------------------------------------------------*/
+/* Este codigo tiene el deber recibir y comunicar datos */
+/* Estos siendo:                                        */
+/*  -Movimiento                                         */
+/*  -Inputs                                             */
+/*  -si esta atacando                                   */
+/*  -si esta en el suelo                                */
+/* Persona a cagar a pedos si algo sale mal: Fede       */
+/*------------------------------------------------------*/
 public class Player : Entity
 {
+    #region Variables y referencias
     //---------------------Weapons---------------------//
     private enum Weapons { Sword, Bow}
     private Weapons weapon;
@@ -19,6 +28,7 @@ public class Player : Entity
     private InputComponent inputComp;
     private Rigidbody2D rb;
     private InputActions actions;
+    #endregion
 
     private void Start()
     {
@@ -39,8 +49,8 @@ public class Player : Entity
         base.Attack();
         //TODO call attack component
     }
-    
 
+    #region Checkeos de "estado"
     public bool IsAttacking()
     {
         if(!canAttack) { return true; }
@@ -55,4 +65,5 @@ public class Player : Entity
         }
         return false;
     }
+    #endregion
 }
