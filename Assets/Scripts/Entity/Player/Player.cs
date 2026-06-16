@@ -50,6 +50,12 @@ public class Player : Entity
         //TODO call attack component
     }
 
+    protected AdvancedCombatController CombatComponent;
+    private void Start()
+    {
+        healthComp = GetComponent<HealtComponent>();
+        combatComp = GetComponent<AdvancedCombatController>();
+    }
     #region Checkeos de "estado"
     public bool IsAttacking()
     {

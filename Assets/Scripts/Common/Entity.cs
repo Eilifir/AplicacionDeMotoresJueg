@@ -11,14 +11,14 @@ public abstract class Entity : MonoBehaviour
 {
     [SerializeField] protected float speed;
     [SerializeField] private float damageCd;
-    [SerializeField] private float attackCdTimer;
+ 
     [SerializeField] protected float verticalSpeed;
     bool canTakeDamage = true;
     protected bool canAttack = true;
 
     protected MovementComponent moveComp;
-    // TODO: protected CombatComponent combatComp;
-    // TODO: protected HealthComponent healthComp;
+    protected CombatComponent combatComp;
+    protected HealtComponent healthComp;
 
     public float Speed => speed;
     public float VerticalSpeed => verticalSpeed;
@@ -27,7 +27,7 @@ public abstract class Entity : MonoBehaviour
     { 
 	if(canTakeDamage)
 	{
-		//TODO HealthComponent.TakeDamage(damageTaken);
+        healthComp.TakeDamage(damageTaken);
 		StartCoroutine(CdCountdown());
 	}
     }
@@ -52,8 +52,9 @@ public abstract class Entity : MonoBehaviour
     }
     private IEnumerator AttackCd()
     {
+        // Del cd se encargarian las armas, Lo desactivo ahora por que tira errores
         canAttack = false;
-        yield return new WaitForSeconds(attackCdTimer);
+        yield return null; // new WaitForSeconds(attackCdTimer);
         canAttack = true;
     }
 }
