@@ -1,4 +1,16 @@
 ﻿using UnityEngine;
+
+/*---------------------------------------------------*/
+/* Este codigo tiene que encargarse de controlar     */
+/* todo lo relacionado con el enemigo base, es decir */
+/* funciona como el "Player" pero para los enemigos. */
+/* Deberes:                                          */
+/*  -Cambiar de estado                               */
+/*  -Accionar cada estado (tipo que ataque en ataque */
+/*   pesiga en chase, y patrulle en patrol)          */
+/*                                                   */
+/* Persona a cagar a pedos si falla: Fede            */
+/*---------------------------------------------------*/
 public class Enemy : Entity
 {
     //-------------------States----------------------//

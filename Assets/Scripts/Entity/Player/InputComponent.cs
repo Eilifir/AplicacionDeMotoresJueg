@@ -1,5 +1,11 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
+/*-------------------------------------------------------*/
+/* Este codigo tiene el deber de recibir datos de player */
+/* y convertirlos en movimiento o su debida accion       */
+/*                                                       */
+/*  Persona a cagar a pedos si no anda: Fede             */
+/*-------------------------------------------------------*/
 
 public class InputComponent
 {
