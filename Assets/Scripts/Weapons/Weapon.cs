@@ -35,11 +35,11 @@ public abstract class Weapon : MonoBehaviour
     }
 
 
-    public virtual void SpawnCollision()
+    public virtual void SpawnCollision(out CombatCollision coll)
     {
         bool who = (_entityControlling is Player) ? true : false;
         CombatCollision inscoll = Instantiate(_collisionPrefab );
-
+        coll = inscoll.GetComponent<CombatCollision>();
         Vector2 position = (Vector2)_entityControlling.transform.position + (DefaultDir * _distanceOffset);
         inscoll.transform.position = position;
         inscoll.Inittialize(this, who, 0.10f);
