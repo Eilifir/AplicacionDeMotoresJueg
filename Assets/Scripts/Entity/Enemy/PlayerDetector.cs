@@ -20,7 +20,7 @@ public class PlayerDetector
 	private LayerMask everythingExceptPlayer;
 
     #region Constructor
-    public PlayerDetector(float detectionRange, Player player, LayerMask playerLayer, float attackRange)
+    public PlayerDetector(float detectionRange, Player player, LayerMask wallLayer, LayerMask playerLayer,   float attackRange)
     { 
 		this.player = player;
 		this.detectionRange = detectionRange;
