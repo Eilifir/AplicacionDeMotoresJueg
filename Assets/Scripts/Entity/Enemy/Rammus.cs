@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 
 public class Rammus : EnemyDamage
@@ -38,7 +39,10 @@ public class Rammus : EnemyDamage
 
             if (hit.collider != null && !ataque)
             {
+                StopAllCoroutines();
+                print("Se toco el player");
                 ataque = true;
+                StartCoroutine(EmergencyStop());
                 destination = directions[i];
                 checkeoTiempo = 0;
             }
@@ -60,5 +64,13 @@ public class Rammus : EnemyDamage
     {
         base.OnTriggerEnter2D(collision);    
         Stop();// Se detiene cuando pega en algo.
+    }
+
+
+    private IEnumerator EmergencyStop()
+    {
+        yield return new WaitForSeconds(1.5f);
+        ataque = false ;
+        Stop();
     }
 }
