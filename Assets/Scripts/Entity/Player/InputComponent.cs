@@ -19,6 +19,7 @@ public class InputComponent
 
     public InputComponent(Player player, InputActions actions, MovementComponent movementComp)
     {
+    
         this.player = player;
         horizontal = actions.horizontal;
         jump = actions.jump;
