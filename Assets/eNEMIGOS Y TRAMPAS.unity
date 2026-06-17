@@ -294,7 +294,7 @@ BoxCollider2D:
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 5.12, y: 5.12}
+    oldSize: {x: 10.666667, y: 10.666667}
     newSize: {x: 1, y: 1}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
@@ -346,7 +346,7 @@ SpriteRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
-  m_Sprite: {fileID: 7482667652216324306, guid: 82e5e11e40a9aea4780e85e521f0c3df, type: 3}
+  m_Sprite: {fileID: 21300000, guid: edf959692d88a8744b3e21a8bb6a0db7, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -424,6 +424,7 @@ MonoBehaviour:
   weapons:
   - {fileID: 4101775217963108881, guid: 8f1257bdb8b0b9e4a80e89866776f813, type: 3}
   - {fileID: 8344814994137176473, guid: a9fe371511d9c5e48bfaa1f0efddd74f, type: 3}
+  player: {fileID: 649561539}
 --- !u!1 &707932885
 GameObject:
   m_ObjectHideFlags: 0
