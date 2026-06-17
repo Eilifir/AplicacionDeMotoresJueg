@@ -39,6 +39,7 @@ public class Player : Entity
         rb = GetComponent<Rigidbody2D>();
         moveComp = new MovementComponent(rb,this);
         inputComp = new InputComponent(this, actions, moveComp);
+        
         healthComp = GetComponent<HealtComponent>();
         combatComp = GetComponent<AdvancedCombatController>();
     }
