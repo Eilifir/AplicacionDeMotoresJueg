@@ -15,8 +15,12 @@ public abstract class Weapon : MonoBehaviour
     public float Damage =10;
 
     [SerializeField]
-    CombatCollision _collisionPrefab;
+    protected CombatCollision _collisionPrefab;
 
+    public void ChangeEntity(Entity entity)
+    {
+        _entityControlling = entity;
+    }
 
     public virtual void CastAttack(Vector2 AttackDir = default)
     {
@@ -27,7 +31,7 @@ public abstract class Weapon : MonoBehaviour
         }
     }
 
-    private IEnumerator AttackCD()
+    protected IEnumerator AttackCD()
     {
 
         yield return new WaitForSeconds(_attackCd);

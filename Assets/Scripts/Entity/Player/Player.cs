@@ -28,6 +28,8 @@ public class Player : Entity
     private InputComponent inputComp;
     private Rigidbody2D rb;
     private InputActions actions;
+    private AdvancedCombatController AdCombatComp;
+
     #endregion
 
     private void Start()
@@ -41,7 +43,7 @@ public class Player : Entity
         inputComp = new InputComponent(this, actions, moveComp);
         
         healthComp = GetComponent<HealtComponent>();
-        combatComp = GetComponent<AdvancedCombatController>();
+        AdCombatComp = GetComponent<AdvancedCombatController>();
     }
     private void Update()
     {
@@ -50,7 +52,7 @@ public class Player : Entity
     public override void Attack()
     {
         base.Attack();
-        //TODO call attack component
+        AdCombatComp.TryAttack();
     }
 
     protected AdvancedCombatController CombatComponent;

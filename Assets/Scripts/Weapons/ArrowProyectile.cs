@@ -1,4 +1,5 @@
 using UnityEngine;
+using static UnityEngine.Rendering.DebugUI;
 
 public class ArrowProyectile : Proyectile
 {
@@ -14,5 +15,8 @@ public class ArrowProyectile : Proyectile
     {
         
         if (Debug) Init(arco, true);
+        Destroy(gameObject , 2.0f);
     }
+
+
 }
