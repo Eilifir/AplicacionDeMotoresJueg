@@ -179,15 +179,16 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   speed: 10
-  DamageCd: 0
-  invulnerable: 0
-  jumpStrenght: 2
-  hasDobleJump: 0
+  damageCd: 0
+  attackCdTimer: 0
+  verticalSpeed: 0
+  jumpStrength: 0
+  hasDoubleJump: 0
   horizontal: {fileID: -1680190386980627800, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
   jump: {fileID: -2099379676528639254, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
   attackInput: {fileID: 1120369429361536294, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
   changeWeapon: {fileID: 1781555164194001046, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
-  aimDir: {fileID: 7970375526676320489, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
+  groundCheck: {fileID: 0}
 --- !u!212 &10231147
 SpriteRenderer:
   m_ObjectHideFlags: 0
