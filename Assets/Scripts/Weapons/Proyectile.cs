@@ -8,14 +8,23 @@ public abstract class Proyectile : MonoBehaviour
 
     [SerializeField]
     private CombatCollision hitbox;
+    
+    public Weapon _ParentWeapon ;
+
     public void Init(Weapon ParentWeapon , bool FromPlayer , float speed = 10)
     {
         hitbox.Inittialize(ParentWeapon, FromPlayer);
         _speed = speed;
+
+
     } 
-    public void SetDir(Vector2 newDir)
+    public void SetDir(Vector2 newDir )
     {
         Dir = newDir;
+
+        if (newDir == new Vector2(-1 , 0.0f)) { transform.Rotate(0, 0, 180); }
+        
+
     }
 
 

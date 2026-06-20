@@ -11,6 +11,7 @@ public class HealtComponent : MonoBehaviour
 
     private void Start()
     {
+        ParentEntity = GetComponent<Entity>();
         CurrentLife = MaxLife;
     }
 

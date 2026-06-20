@@ -1,3 +1,5 @@
+using System;
+using Unity.VisualScripting.FullSerializer;
 using UnityEngine;
 using UnityEngine.InputSystem;
 /*-------------------------------------------------------*/
@@ -16,8 +18,10 @@ public class InputComponent
     private Player player;
     private Vector2 aimDir;
     private MovementComponent movementComp;
+   
+    private CombatComponent Combat;
 
-    public InputComponent(Player player, InputActions actions, MovementComponent movementComp)
+    public InputComponent(Player player, InputActions actions, MovementComponent movementComp , CombatComponent _newCombat)
     {
     
         this.player = player;
@@ -26,6 +30,7 @@ public class InputComponent
         attackInput = actions.attackInput;
         changeWeapon = actions.changeWeapon;
         this.movementComp = movementComp;
+        Combat = _newCombat;
     }
     
     public void GetInputs()
@@ -34,7 +39,15 @@ public class InputComponent
         {
             if (player.IsGrounded())
             {
+                float dir = (int)horizontal.action.ReadValue<Vector2>().x;
                 movementComp.Move(horizontal.action.ReadValue<Vector2>());
+                if (!Combat)
+                {
+                    Debug.Log("No hay combate");
+                    return;
+                }
+                Combat.ChangeDir(dir);
+
             }
             if (jump.action.WasPerformedThisFrame() && player.IsGrounded())
             {
