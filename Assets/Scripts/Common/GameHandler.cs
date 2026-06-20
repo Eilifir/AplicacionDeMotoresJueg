@@ -8,7 +8,7 @@ public class GameHandler : MonoBehaviour
     public static GameHandler Instance;
 
     private int currentLevel;
-    [SerializeField] private Player player;
+    public Player player;
 
     private void Awake()
     {
@@ -27,6 +27,11 @@ public class GameHandler : MonoBehaviour
     {
         SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
     }
+
+
+
+    
+
 
     //public void NextLevel() { } Kinda useless since we only have main menu and the level
 }

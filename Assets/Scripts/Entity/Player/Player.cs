@@ -40,10 +40,15 @@ public class Player : Entity
         actions.changeWeapon = changeWeapon;
         rb = GetComponent<Rigidbody2D>();
         moveComp = new MovementComponent(rb,this);
-        inputComp = new InputComponent(this, actions, moveComp);
+        GameHandler.Instance.player = this;
+        
         
         healthComp = GetComponent<HealtComponent>();
         AdCombatComp = GetComponent<AdvancedCombatController>();
+
+        inputComp = new InputComponent(this, actions, moveComp, AdCombatComp);
+
+
     }
     private void Update()
     {
@@ -53,6 +58,11 @@ public class Player : Entity
     {
         base.Attack();
         AdCombatComp.TryAttack();
+    }
+
+    public override void Die()
+    {
+            GameHandler.Instance.RestartLevel();
     }
 
     protected AdvancedCombatController CombatComponent;

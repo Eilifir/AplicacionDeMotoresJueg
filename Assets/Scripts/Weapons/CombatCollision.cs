@@ -3,14 +3,15 @@ using UnityEngine;
 
 public class CombatCollision : MonoBehaviour
 {
-    private Weapon _parentWeapon;
+    public Weapon _parentWeapon;
     private bool _fromPlayer;
 
 
 
     public void Inittialize(Weapon _weapon , bool fromWho , float TimeAlive = 10.0f)
     {
-        _parentWeapon = _weapon;
+       // _parentWeapon = _weapon;
+        print(fromWho);
         _fromPlayer = fromWho;
         Destroy(this.gameObject, TimeAlive);
     }
@@ -27,9 +28,10 @@ public class CombatCollision : MonoBehaviour
         collision.gameObject.GetComponent<Entity>().TakeDamage(_parentWeapon.Damage);
 
     }
-
-    private void OnTriggerEnter(Collider collision)
+    private void OnTriggerEnter2D(Collider2D collision)
     {
+        
+ 
         print("hola");
         if (!_fromPlayer && collision.gameObject.CompareTag("Enemy")) return;
         else if (_fromPlayer && collision.gameObject.CompareTag("Player")) return;
