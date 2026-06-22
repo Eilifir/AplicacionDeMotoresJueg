@@ -1,7 +1,7 @@
 using System.Collections;
 using UnityEngine;
 
-public class Rammus : EnemyDamage
+public class Rammus : TrapDamage
 {
     [Header ("Atributos Rammus")]
     [SerializeField] private float velocidad;
@@ -21,7 +21,7 @@ public class Rammus : EnemyDamage
     private bool ataque;
     private void Update()
     {
-        // Si rammus ataca la llevamos hasta el final, de no ser asi, no hacemos nada.
+        // Si rammus ataca lo llevamos hasta el final, de no ser asi, no hacemos nada.
         if (ataque)
             transform.Translate(destination * Time.deltaTime);
         else checkeoTiempo += Time.deltaTime;
@@ -57,7 +57,7 @@ public class Rammus : EnemyDamage
     }
         private void Stop()
     {
-        destination = transform.position; // cuando ataca siempre se mueve hacia el destino, pero si es la posición actual para.
+        destination = transform.position; // cuando ataca siempre se mueve hacia el destino, pero si es la posición actual, PARA.
         ataque = false;
     }
     protected override void OnTriggerEnter2D(Collider2D collision)
