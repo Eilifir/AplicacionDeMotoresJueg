@@ -28,7 +28,7 @@ public class Swordsman : Enemy
         {
             if(hit.gameObject.CompareTag("Player"))
             {
-                hit.gameObject.GetComponent<Player>().TakeDamage(damage);
+                hit.gameObject.GetComponent<HealtComponent>().TakeDamage(damage);
             }
         }
     }

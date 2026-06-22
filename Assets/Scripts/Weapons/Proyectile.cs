@@ -1,3 +1,4 @@
+
 using UnityEngine;
 
 public abstract class Proyectile : MonoBehaviour
@@ -13,17 +14,18 @@ public abstract class Proyectile : MonoBehaviour
 
     public void Init(Weapon ParentWeapon , bool FromPlayer , float speed = 10)
     {
-        hitbox.Inittialize(ParentWeapon, FromPlayer);
+        hitbox.Inittialize(ParentWeapon, FromPlayer , 10.0f , this);
         _speed = speed;
+        _ParentWeapon = ParentWeapon;
 
 
     } 
     public void SetDir(Vector2 newDir )
     {
-        Dir = newDir;
-
-        if (newDir == new Vector2(-1 , 0.0f)) { transform.Rotate(0, 0, 180); }
         
+        float angulo = Mathf.Atan2(newDir.y, newDir.x) * Mathf.Rad2Deg;
+        transform.rotation = Quaternion.Euler(0,0,angulo);
+
 
     }
 
@@ -32,6 +34,11 @@ public abstract class Proyectile : MonoBehaviour
     public void FixedUpdate()
     {
         transform.position += transform.right * _speed * Time.deltaTime;
+    }
+
+    public void Obliterate()
+    {
+        Destroy(gameObject);
     }
 
 }

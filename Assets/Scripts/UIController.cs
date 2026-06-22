@@ -1,0 +1,29 @@
+using UnityEngine;
+using UnityEngine.UI;
+
+[System.Serializable]
+public class UIController
+{
+    [SerializeField] private Image LifeBar;
+    [SerializeField] private Image WeaponSprite;
+    private float MaxLife;
+    public void Initialize(HealtComponent HealComp , AdvancedCombatController Combat)
+    {
+        HealComp.OnEntityDamaged += UpdateLife;
+        MaxLife = HealComp.MaxLife;
+
+        Combat.OnWeaponChanged += ChangeWeaponSprite;
+        
+    }
+
+    public void UpdateLife(float current)
+    {
+        LifeBar.fillAmount = current / MaxLife ;
+    }
+
+    public void ChangeWeaponSprite(Sprite newSprite)
+    {
+        WeaponSprite.sprite = newSprite;
+    }
+
+}

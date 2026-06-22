@@ -12,9 +12,8 @@ using UnityEngine.InputSystem;
 public class Player : Entity
 {
     #region Variables y referencias
-    //---------------------Weapons---------------------//
-    private enum Weapons { Sword, Bow}
-    private Weapons weapon;
+
+
     //--------------------Variables--------------------//
     [SerializeField] private float jumpStrength;
     [SerializeField] private bool hasDoubleJump;
@@ -25,10 +24,15 @@ public class Player : Entity
     [SerializeField] private InputActionReference changeWeapon;
     //--------------------References-------------------//
     [SerializeField] private Transform groundCheck;
-    private InputComponent inputComp;
+
+    [SerializeField]private InputComponent inputComp;
     private Rigidbody2D rb;
     private InputActions actions;
+    [SerializeField]
     private AdvancedCombatController AdCombatComp;
+    
+
+    [SerializeField] UIController UiComp;
 
     #endregion
 
@@ -44,14 +48,18 @@ public class Player : Entity
         
         
         healthComp = GetComponent<HealtComponent>();
-        AdCombatComp = GetComponent<AdvancedCombatController>();
+        
+        AdCombatComp.StartComponent();
 
         inputComp = new InputComponent(this, actions, moveComp, AdCombatComp);
 
+        healthComp.OnEntityDamaged += OnRecievedDamage;
 
+        UiComp.Initialize(healthComp , AdCombatComp);
     }
     private void Update()
     {
+        if (inputComp == null ) print("Es nulo");
         inputComp.GetInputs();
     }
     public override void Attack()

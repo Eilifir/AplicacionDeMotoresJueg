@@ -3,6 +3,15 @@ using UnityEngine;
 
 public abstract class Weapon : MonoBehaviour
 {
+
+    public enum WeaponType
+    {
+        MELE,
+        RANGED
+    }
+
+    public WeaponType type;
+
     protected Vector2 DefaultDir = new Vector2(1, 0);
     protected bool _isEquiped = false;
     protected float _attackCd = 1.0f;
@@ -16,6 +25,9 @@ public abstract class Weapon : MonoBehaviour
 
     [SerializeField]
     protected CombatCollision _collisionPrefab;
+
+
+    public Sprite WeaponSprite;
 
     public void ChangeEntity(Entity entity)
     {
@@ -39,14 +51,15 @@ public abstract class Weapon : MonoBehaviour
     }
 
 
-    public virtual void SpawnCollision(out CombatCollision coll)
+    public virtual void SpawnCollision(out CombatCollision coll , Vector2 Dir)
     {
         bool who = (_entityControlling is Player) ? true : false;
-        CombatCollision inscoll = Instantiate(_collisionPrefab );
-        coll = inscoll.GetComponent<CombatCollision>();
-        Vector2 position = (Vector2)_entityControlling.transform.position + (DefaultDir * _distanceOffset);
-        inscoll.transform.position = position;
-        inscoll.Inittialize(this, who, 0.10f);
+       
+        coll = Instantiate(_collisionPrefab);
+       
+        Vector2 position = (Vector2)_entityControlling.transform.position + (Dir * _distanceOffset);
+        coll.transform.position = position;
+        coll.Inittialize(this, who, 0.10f);
         
     }
 

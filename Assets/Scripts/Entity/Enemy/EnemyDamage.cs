@@ -6,6 +6,6 @@ public class EnemyDamage : MonoBehaviour // El jugador va a recibir daño cada ve
     protected virtual void OnTriggerEnter2D(Collider2D collision)
     {
         if (collision.CompareTag ("Player"))
-            collision.GetComponent<Player>().TakeDamage(damage);
+            collision.GetComponent<HealtComponent>().TakeDamage(damage);
     }
 }

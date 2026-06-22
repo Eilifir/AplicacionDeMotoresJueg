@@ -36,13 +36,16 @@ public class Enemy : Entity
 
     protected void Start() 
     {
+
         healthComp = GetComponent<HealtComponent>();
         rb = GetComponent<Rigidbody2D>();
-	moveComp = new MovementComponent(rb, this);
-	boundDetection = new BoundsDetector(rayDistance, groundLayer, edgeOffset, wallLayer);
-	player = GameHandler.Instance.GetPlayer();
-	playerDetector = new PlayerDetector(detectionRange, player, wallLayer, playerLayer, attackRange);
-    
+	    moveComp = new MovementComponent(rb, this);
+	    boundDetection = new BoundsDetector(rayDistance, groundLayer, edgeOffset, wallLayer);
+    	player = GameHandler.Instance.GetPlayer();
+    	playerDetector = new PlayerDetector(detectionRange, player, wallLayer, playerLayer, attackRange);
+        healthComp.OnEntityDamaged += OnRecievedDamage;
+
+
     }
     protected virtual void Update()
     {

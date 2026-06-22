@@ -1,10 +1,13 @@
-using Unity.VisualScripting;
+
+
 using UnityEngine;
 
-
-public abstract class CombatComponent : MonoBehaviour {
-
+[System.Serializable]
+public abstract class CombatComponent 
+{
+    [SerializeField]
     protected Weapon CurrentWeapon;
+    [SerializeField]
     protected Vector2 LastDir = new Vector2(1.0f, 0.0f);
     public void TryAttack()
     {
@@ -13,9 +16,9 @@ public abstract class CombatComponent : MonoBehaviour {
     }
 
 
-    public void ChangeDir(float newDir)
+    public void ChangeDir(Vector2 newDir)
     {
-        print(newDir);
-        if (newDir != 0) LastDir.x = newDir;
+  
+        if (newDir != Vector2.zero) LastDir = newDir;
     }
 }

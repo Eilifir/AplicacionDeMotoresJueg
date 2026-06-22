@@ -16,18 +16,19 @@ public class RangedWeapon : Weapon
             
             _attackReady = false;
             StartCoroutine(AttackCD());
-            SpawnCollision(out _collisionPrefab);
+            SpawnCollision(out _collisionPrefab , AttackDir);
             Direction = AttackDir.x;
         }
     }
 
-    public override void SpawnCollision(out CombatCollision coll)
+    public override void SpawnCollision(out CombatCollision coll , Vector2 Dir = default)
     {
         bool who = (_entityControlling is Player) ? true : false;
          
         Proyectile _insProyectile = Instantiate (_arrow);
-        _insProyectile.SetDir(new Vector2(Direction, 0));
-     
+       
+        _insProyectile.SetDir(Dir);
+        _insProyectile.Init(this, who, 10);
 
         Vector2 position = (Vector2)_entityControlling.transform.position + (new Vector2(Direction ,0) * _distanceOffset);
         _insProyectile.transform.position = position;
@@ -35,6 +36,6 @@ public class RangedWeapon : Weapon
         //CAMBIAR DEFAULTDIR CON LA QUE SE SOBREESCRIBA
         
         coll = _insProyectile.GetComponentInChildren<CombatCollision>();
-        coll._parentWeapon = this;
+        _insProyectile.GetComponentInChildren<CombatCollision>()._parentWeapon = this;
     }
 }

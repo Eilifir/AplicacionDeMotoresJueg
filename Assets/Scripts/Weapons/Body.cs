@@ -14,9 +14,9 @@ public class Body : Weapon
     }
 
 
-    public override void SpawnCollision(out CombatCollision coll)
+    public override void SpawnCollision(out CombatCollision coll , Vector2 Dir = default)
     {
-        base.SpawnCollision(out coll );
+        base.SpawnCollision(out coll , Dir);
     }
 
 

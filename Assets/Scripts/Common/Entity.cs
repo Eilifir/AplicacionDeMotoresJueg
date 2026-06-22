@@ -13,7 +13,7 @@ public abstract class Entity : MonoBehaviour
     [SerializeField] private float damageCd;
  
     [SerializeField] protected float verticalSpeed;
-    bool canTakeDamage = true;
+
     protected bool canAttack = true;
 
     protected MovementComponent moveComp;
@@ -23,14 +23,11 @@ public abstract class Entity : MonoBehaviour
     public float Speed => speed;
     public float VerticalSpeed => verticalSpeed;
 
-    public virtual void TakeDamage(float damageTaken) 
-    { 
-	if(canTakeDamage)
-	{
-        healthComp.TakeDamage(damageTaken);
-		StartCoroutine(CdCountdown());
-	}
+    public void OnRecievedDamage(float RemainingLife)
+    {
+        if (RemainingLife <= 0) Die();
     }
+
     public virtual void Die() 
     {
 	//do later with an Ienumerator the animations
@@ -44,12 +41,6 @@ public abstract class Entity : MonoBehaviour
  	    //TODO: combatComp.TryAttack();
     }
 
-    private IEnumerator CdCountdown() 
-    { 
-	canTakeDamage = false;
-	yield return new WaitForSeconds(damageCd);
-	canTakeDamage = true;
-    }
     private IEnumerator AttackCd()
     {
         // Del cd se encargarian las armas, Lo desactivo ahora por que tira errores

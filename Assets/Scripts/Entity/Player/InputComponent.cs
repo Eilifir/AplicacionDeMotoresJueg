@@ -1,4 +1,4 @@
-using System;
+
 using Unity.VisualScripting.FullSerializer;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -8,6 +8,7 @@ using UnityEngine.InputSystem;
 /*                                                       */
 /*  Persona a cagar a pedos si no anda: Fede             */
 /*-------------------------------------------------------*/
+[System.Serializable]
 
 public class InputComponent
 {
@@ -19,9 +20,9 @@ public class InputComponent
     private Vector2 aimDir;
     private MovementComponent movementComp;
    
-    private CombatComponent Combat;
+    private AdvancedCombatController Combat;
 
-    public InputComponent(Player player, InputActions actions, MovementComponent movementComp , CombatComponent _newCombat)
+    public InputComponent(Player player, InputActions actions, MovementComponent movementComp , AdvancedCombatController _newCombat)
     {
     
         this.player = player;
@@ -39,14 +40,10 @@ public class InputComponent
         {
             if (player.IsGrounded())
             {
-                float dir = (int)horizontal.action.ReadValue<Vector2>().x;
+
                 movementComp.Move(horizontal.action.ReadValue<Vector2>());
-                if (!Combat)
-                {
-                    Debug.Log("No hay combate");
-                    return;
-                }
-                Combat.ChangeDir(dir);
+  
+                
 
             }
             if (jump.action.WasPerformedThisFrame() && player.IsGrounded())
@@ -57,11 +54,15 @@ public class InputComponent
         }
         if(attackInput.action.WasPerformedThisFrame())
         {
+            aimDir = attackInput.action.ReadValue<Vector2>();
+            Combat.ChangeDir(aimDir);
             player.Attack();
+            
         }
         if(changeWeapon.action.WasPerformedThisFrame())
         {
-            //TODO: change weapon.
+            Combat.ChangeWeapon();
         }
+
     }
 }
