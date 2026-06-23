@@ -130,7 +130,7 @@ GameObject:
   - component: {fileID: 41324560}
   - component: {fileID: 41324559}
   - component: {fileID: 41324558}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: Suelo (4)
   m_TagString: Ground
   m_Icon: {fileID: 0}
@@ -489,24 +489,26 @@ MonoBehaviour:
   speed: 2
   damageCd: 1
   verticalSpeed: 0
-  attackRange: 1
-  attackCooldown: 2
+  canAttack: 1
+  currentState: 0
+  attackRange: 3
+  attackCooldown: 3
   damage: 25
-  attackCdTimer: 0.25
-  rayDistance: 10
+  attackCdTimer: 2
+  rayDistance: 0.5
   detectionRange: 10
-  edgeOffset: 0.2
+  edgeOffset: 0.35
   groundLayer:
     serializedVersion: 2
     m_Bits: 256
   wallLayer:
     serializedVersion: 2
-    m_Bits: 256
+    m_Bits: 512
   playerLayer:
     serializedVersion: 2
     m_Bits: 64
   chargeSpeed: 5
-  chargeWindUpTime: 0.25
+  chargeWindUpTime: 1
 --- !u!212 &376973726
 SpriteRenderer:
   m_ObjectHideFlags: 0
@@ -789,7 +791,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!114 &707932886
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1728,7 +1730,7 @@ GameObject:
   - component: {fileID: 2055346142}
   - component: {fileID: 2055346141}
   - component: {fileID: 2055346140}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: Suelo (1)
   m_TagString: Ground
   m_Icon: {fileID: 0}
@@ -1862,7 +1864,7 @@ GameObject:
   - component: {fileID: 2142204906}
   - component: {fileID: 2142204905}
   - component: {fileID: 2142204904}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Suelo
   m_TagString: Ground
   m_Icon: {fileID: 0}

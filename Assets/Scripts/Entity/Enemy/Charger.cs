@@ -9,9 +9,12 @@ public class Charger : Enemy
 
     public override void Attack()
     {
-        base.Attack();
+        Debug.Log("Called attack");
         if(canAttack)
+        { 
             StartCoroutine(ChargeWindup());
+            base.Attack();
+        }
     }
     private IEnumerator ChargeWindup()
     {
@@ -20,6 +23,7 @@ public class Charger : Enemy
         Vector2 origin = transform.position;
         if (!playerDetector.IsPlayerInAttackRange(origin))
         {
+            currentState = EnemyState.Patrol;
             yield break;
         }
         else
@@ -33,7 +37,7 @@ public class Charger : Enemy
         while (Vector3.Distance(targetPos, transform.position) > 0.05f)
         {
             transform.position = (Vector3)Vector2.MoveTowards(transform.position, targetPos, chargeSpeed * Time.deltaTime);
-
+            yield return null;
         }
         yield break;
     }

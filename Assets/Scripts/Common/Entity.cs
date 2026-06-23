@@ -14,7 +14,7 @@ public abstract class Entity : MonoBehaviour
  
     [SerializeField] protected float verticalSpeed;
 
-    protected bool canAttack = true;
+    [SerializeField]protected bool canAttack = true;
 
     protected MovementComponent moveComp;
     protected CombatComponent combatComp;
