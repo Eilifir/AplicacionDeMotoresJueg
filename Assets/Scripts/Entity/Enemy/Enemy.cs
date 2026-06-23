@@ -29,7 +29,7 @@ public class Enemy : Entity
     [SerializeField] private LayerMask wallLayer;
     [SerializeField] protected LayerMask playerLayer;
     //-----------------References--------------------//
-    private Rigidbody2D rb;
+    protected Rigidbody2D rb;
     private Vector2 patrolDirection = Vector2.right;
     protected PlayerDetector playerDetector;
     protected Player player;

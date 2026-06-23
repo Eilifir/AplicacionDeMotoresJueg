@@ -6,10 +6,17 @@ public class Arrow : MonoBehaviour
     Vector3 targetPos;
     [SerializeField] float speed;
     [SerializeField] float damage;
+    bool flipped = false;
 
     void Update()
     {
         transform.position = Vector3.MoveTowards(transform.position, targetPos, speed * Time.deltaTime);
+        if (Vector3.Distance(transform.position, targetPos) < 0.01f) Destroy(gameObject);
+        if (transform.position.x - targetPos.x > 0 && flipped == false)
+        { 
+            transform.localScale *= -1f; 
+            flipped = true;
+        }
     }
     public void SetTarget(Transform traget)
     {

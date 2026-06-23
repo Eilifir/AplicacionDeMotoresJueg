@@ -5,6 +5,7 @@ public class Archer : Enemy
 {
     [SerializeField] float dashDistance;
     [SerializeField] GameObject arrow;
+    [SerializeField] Animator animator;
     private float dashCd = 5f;
     private bool canDash;
 
@@ -16,6 +17,14 @@ public class Archer : Enemy
         {
             BackwardDash();
             StartCoroutine(DashCd());
+        }
+        if(Mathf.Abs(rb.linearVelocity.x) > 0.01f)
+        {
+            animator.SetBool("moving", true);
+        }
+        else
+        {
+            animator.SetBool("moving", false);
         }
     }
 
@@ -33,12 +42,9 @@ public class Archer : Enemy
 
     public override void Attack()
     {
+        if (!canAttack) return;
+        animator.SetBool("Attacking", true);
         base.Attack();
-        if(canAttack)
-        {
-            GameObject arrowSpawned = Instantiate(arrow, transform.position, Quaternion.identity);
-            arrowSpawned.GetComponent<Arrow>().SetTarget(player.transform);
-        }
     }
     
     private IEnumerator DashCd()
@@ -46,5 +52,12 @@ public class Archer : Enemy
         canDash = false;
         yield return new WaitForSeconds(dashCd);
         canDash = true;
+    }
+    public void SpawnArrow()
+    {
+        GameObject arrowSpawned = Instantiate(arrow, transform.position, Quaternion.identity);
+        arrowSpawned.GetComponent<Arrow>().SetTarget(player.transform);
+        animator.SetBool("Attacking", false);
+
     }
 }
