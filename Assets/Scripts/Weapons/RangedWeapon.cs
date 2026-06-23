@@ -21,7 +21,7 @@ public class RangedWeapon : Weapon
         }
     }
 
-    public override void SpawnCollision(out CombatCollision coll , Vector2 Dir = default)
+    public override void SpawnCollision(out CombatCollision coll , Vector2 Dir = default , float Time = 10.0f , Vector2 Size = default)
     {
         bool who = (_entityControlling is Player) ? true : false;
          

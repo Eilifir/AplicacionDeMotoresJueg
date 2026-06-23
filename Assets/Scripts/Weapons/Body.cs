@@ -1,7 +1,7 @@
 using UnityEngine;
 
 
-public class Body : Weapon
+public class Body : SizableCollisionWeapon
 {
 
     private bool _IsActive;
@@ -14,9 +14,9 @@ public class Body : Weapon
     }
 
 
-    public override void SpawnCollision(out CombatCollision coll , Vector2 Dir = default)
+    public override void SpawnCollision(out CombatCollision coll , Vector2 Dir = default , float Time = -0.5f, Vector2 Size = default)
     {
-        base.SpawnCollision(out coll , Dir);
+        base.SpawnCollision(out coll , Dir , Time , CollisionSize);
     }
 
 
