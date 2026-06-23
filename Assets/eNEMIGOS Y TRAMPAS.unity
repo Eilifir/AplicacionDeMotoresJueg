@@ -568,11 +568,14 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   type: 2
+  _attackCd: 1
+  _entityControlling: {fileID: 0}
   _distanceOffset: 0
   Damage: 10
   _collisionPrefab: {fileID: 0}
   WeaponSprite: {fileID: 0}
   CollisionSize: {x: 0, y: 0}
+  SelfActivate: 0
 --- !u!1 &533613622
 GameObject:
   m_ObjectHideFlags: 0
@@ -2034,6 +2037,14 @@ PrefabInstance:
     - target: {fileID: 5405971338394148017, guid: 918a84e8e2d2f9a47a677f012a0ca10b, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5427155263395429682, guid: 918a84e8e2d2f9a47a677f012a0ca10b, type: 3}
+      propertyPath: jumpStrength
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5427155263395429682, guid: 918a84e8e2d2f9a47a677f012a0ca10b, type: 3}
+      propertyPath: verticalSpeed
+      value: 10
       objectReference: {fileID: 0}
     - target: {fileID: 8533588702667496509, guid: 918a84e8e2d2f9a47a677f012a0ca10b, type: 3}
       propertyPath: m_Name

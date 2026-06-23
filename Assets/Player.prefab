@@ -558,9 +558,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   speed: 10
   damageCd: 0
-  verticalSpeed: 0
+  verticalSpeed: 10
   canAttack: 1
-  jumpStrength: 0
+  jumpStrength: 1
   hasDoubleJump: 0
   horizontal: {fileID: -1680190386980627800, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
   jump: {fileID: -2099379676528639254, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}

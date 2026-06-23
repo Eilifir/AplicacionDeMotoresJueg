@@ -21,7 +21,8 @@ public class MovementComponent
 
     public void Move(Vector2 direction) 
     {
-        rb.linearVelocity = direction * handEntity.Speed;
+        
+        rb.linearVelocity = new Vector2(direction.x* handEntity.Speed, rb.linearVelocity.y);
         if (direction.x > 0f && !isFacingRight)
             Flip();
         else if (direction.x < 0f && isFacingRight)
@@ -36,7 +37,7 @@ public class MovementComponent
     }
     public void Jump()
     {
-        rb.linearVelocity = new Vector3(rb.linearVelocity.x, 0f, 0f); //reset it to ensure same jump always
-        rb.AddForce(Vector3.up * handEntity.VerticalSpeed, ForceMode2D.Impulse);
+        Debug.Log("test");
+        rb.linearVelocity= new Vector2(rb.linearVelocity.x, handEntity.VerticalSpeed);
     }
 }

@@ -40,11 +40,7 @@ public class InputComponent
         {
             if (player.IsGrounded())
             {
-
-                movementComp.Move(horizontal.action.ReadValue<Vector2>());
-  
-                
-
+                movementComp.Move(new Vector2 (horizontal.action.ReadValue<Vector2>().x, 0));
             }
             if (jump.action.WasPerformedThisFrame() && player.IsGrounded())
             {
