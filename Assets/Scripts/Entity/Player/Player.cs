@@ -30,7 +30,7 @@ public class Player : Entity
     private InputActions actions;
     [SerializeField]
     private AdvancedCombatController AdCombatComp;
-    
+    private AnimationManager _animator;
 
     [SerializeField] UIController UiComp;
 
@@ -56,11 +56,16 @@ public class Player : Entity
         healthComp.OnEntityDamaged += OnRecievedDamage;
 
         UiComp.Initialize(healthComp , AdCombatComp);
+
+
+        _animator = new AnimationManager(AdCombatComp , GetComponent<Rigidbody2D>() , GetComponent<Animator>());
+
     }
     private void Update()
     {
-        if (inputComp == null ) print("Es nulo");
+        
         inputComp.GetInputs();
+        _animator.CustomUpdate();
     }
     public override void Attack()
     {
