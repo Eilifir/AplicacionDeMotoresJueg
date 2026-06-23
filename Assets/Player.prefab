@@ -350,7 +350,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 073dae51f079f174bafdc6d17583ec02, type: 3}
+  m_Sprite: {fileID: -2749159760799965055, guid: 34c8b331c1173a24bb5f9eb965afdfc2, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -374,6 +374,7 @@ GameObject:
   - component: {fileID: 5788588639444535903}
   - component: {fileID: 2754920025262937256}
   - component: {fileID: 5427155263395429682}
+  - component: {fileID: 1216379565497396402}
   m_Layer: 6
   m_Name: Player
   m_TagString: Player
@@ -540,6 +541,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   CurrentLife: 0
   MaxLife: 100
+  CdTime: 0.5
 --- !u!114 &5427155263395429682
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -555,6 +557,7 @@ MonoBehaviour:
   speed: 10
   damageCd: 0
   verticalSpeed: 0
+  canAttack: 1
   jumpStrength: 0
   hasDoubleJump: 0
   horizontal: {fileID: -1680190386980627800, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
@@ -569,3 +572,28 @@ MonoBehaviour:
     - {fileID: 0}
     - {fileID: 0}
     player: {fileID: 5427155263395429682}
+  UiComp:
+    LifeBar: {fileID: 94289621455897774}
+    WeaponSprite: {fileID: 2341701038872710659}
+--- !u!95 &1216379565497396402
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8533588702667496509}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: 676f49dfc5f4edd4d86ea373bfc5431b, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0

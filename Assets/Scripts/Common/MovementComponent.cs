@@ -12,6 +12,7 @@ public class MovementComponent
     private Entity handEntity;
     private bool isFacingRight = true;
 
+
     public MovementComponent(Rigidbody2D rb, Entity entity) 
     {
 	this.rb = rb;

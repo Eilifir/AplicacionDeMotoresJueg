@@ -21,7 +21,7 @@ public class UIController
         LifeBar.fillAmount = current / MaxLife ;
     }
 
-    public void ChangeWeaponSprite(Sprite newSprite)
+    public void ChangeWeaponSprite(Sprite newSprite =  null , int Index = 0)
     {
         WeaponSprite.sprite = newSprite;
     }

@@ -8,7 +8,7 @@ public class AdvancedCombatController : CombatComponent
 
     private int WeaponIndex = 1;
 
-    public delegate void WeaponChanged(Sprite WeaponSprite);
+    public delegate void WeaponChanged(Sprite WeaponSprite = null , int WeaponInd = 0);
 
     public WeaponChanged OnWeaponChanged = delegate { };
 
@@ -29,7 +29,7 @@ public class AdvancedCombatController : CombatComponent
         WeaponIndex = WeaponIndex == 1 ? 0 : 1 ; 
         CurrentWeapon = weapons[WeaponIndex];
 
-        OnWeaponChanged?.Invoke(CurrentWeapon.WeaponSprite);
+        OnWeaponChanged?.Invoke(CurrentWeapon.WeaponSprite , WeaponIndex);
 
     }
 
