@@ -2146,6 +2146,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 2384768861601988259, guid: 918a84e8e2d2f9a47a677f012a0ca10b, type: 3}
+      propertyPath: m_SpriteTilingProperty.oldSize.x
+      value: 3.6
+      objectReference: {fileID: 0}
+    - target: {fileID: 2384768861601988259, guid: 918a84e8e2d2f9a47a677f012a0ca10b, type: 3}
+      propertyPath: m_SpriteTilingProperty.oldSize.y
+      value: 5.2
+      objectReference: {fileID: 0}
     - target: {fileID: 5405971338394148017, guid: 918a84e8e2d2f9a47a677f012a0ca10b, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
