@@ -12,9 +12,11 @@ public abstract class Proyectile : MonoBehaviour
     
     public Weapon _ParentWeapon ;
 
-    public void Init(Weapon ParentWeapon , bool FromPlayer , float speed = 10)
+    public void Init(Weapon ParentWeapon , bool FromPlayer , float speed = 10 )
     {
-        hitbox.Inittialize(ParentWeapon, FromPlayer , 10.0f , this);
+
+        Vector2 size = default;
+        hitbox.Inittialize(ParentWeapon, FromPlayer , 10.0f , size, this);
         _speed = speed;
         _ParentWeapon = ParentWeapon;
 

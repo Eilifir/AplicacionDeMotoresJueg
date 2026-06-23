@@ -7,15 +7,18 @@ public abstract class Weapon : MonoBehaviour
     public enum WeaponType
     {
         MELE,
-        RANGED
+        RANGED,
+        BODY
     }
 
     public WeaponType type;
 
     protected Vector2 DefaultDir = new Vector2(1, 0);
     protected bool _isEquiped = false;
+    [SerializeField]
     protected float _attackCd = 1.0f;
     protected bool _attackReady = true;
+    [SerializeField]
     protected Entity _entityControlling;
 
     [SerializeField]
@@ -25,9 +28,12 @@ public abstract class Weapon : MonoBehaviour
 
     [SerializeField]
     protected CombatCollision _collisionPrefab;
-
+    protected CombatCollision _collisionInstance;
 
     public Sprite WeaponSprite;
+
+
+
 
     public void ChangeEntity(Entity entity)
     {
@@ -41,6 +47,7 @@ public abstract class Weapon : MonoBehaviour
             _attackReady = false;
             StartCoroutine(AttackCD());
         }
+        else { return; }
     }
 
     protected IEnumerator AttackCD()
@@ -51,15 +58,15 @@ public abstract class Weapon : MonoBehaviour
     }
 
 
-    public virtual void SpawnCollision(out CombatCollision coll , Vector2 Dir)
-    {
+    public virtual void SpawnCollision(out CombatCollision coll , Vector2 Dir , float CollDuration = 0.1f , Vector2 size = default)
+    { 
         bool who = (_entityControlling is Player) ? true : false;
-       
+
         coll = Instantiate(_collisionPrefab);
        
         Vector2 position = (Vector2)_entityControlling.transform.position + (Dir * _distanceOffset);
         coll.transform.position = position;
-        coll.Inittialize(this, who, 0.10f);
+        coll.Inittialize(this, who, CollDuration , size);
         
     }
 

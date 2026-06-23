@@ -51,9 +51,22 @@ public class HealtComponent : MonoBehaviour
 
     private IEnumerator DamageCD()
     {
+        if (TryGetComponent<SpriteRenderer>(out SpriteRenderer render))
+        {
+            render.color = Color.red;
+        }
         DamageCd = true;
         yield return new WaitForSeconds(CdTime);
         DamageCd = false;
+
+        // No me acordaba que podia usar la variable devuelta de un out de afuera
+        // Igual si no se define render por que no existe el componente no se va 
+        // a intentar llamar aca abajo
+        if (GetComponent<SpriteRenderer>() != null)
+        {
+            render.color = Color.white;
+        }
+
     }
 
 }

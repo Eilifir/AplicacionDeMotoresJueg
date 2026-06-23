@@ -1,26 +1,36 @@
 
 using UnityEngine;
-using UnityEngine.Rendering;
+
 
 public class CombatCollision : MonoBehaviour
 {
     public Weapon _parentWeapon;
-    private bool _fromPlayer;
+    protected bool _fromPlayer;
 
-    private Proyectile arrow;
-    public void Inittialize(Weapon _weapon , bool fromWho , float TimeAlive = 10.0f , Proyectile ArrowToDestroy = null)
+    protected Proyectile arrow;
+
+    public virtual void Inittialize(Weapon _weapon , bool fromWho , float TimeAlive = 10.0f, Vector2 Size = default, Proyectile ArrowToDestroy = null)
     {
         _parentWeapon = _weapon;
         
         _fromPlayer = fromWho;
-        Destroy(this.gameObject, TimeAlive);
+
+
+        // Esto del time -0.5 es un valor arbitrario mio para tenr colisiones que no se destruyan
+
+        if (TimeAlive != -5.0f) Destroy(this.gameObject, TimeAlive);
         arrow = ArrowToDestroy;
+        print(Size);
+        if (Size  != default)
+        {
+            GetComponent<BoxCollider2D>().size = Size;
+        }
     }
     
     
     private void OnCollisionEnter2D(Collision2D collision)
     {
-
+        print("Entro esto  " + collision.gameObject.name);
         if (!_fromPlayer && collision.gameObject.CompareTag("Enemy")) return;
         else if (_fromPlayer && collision.gameObject.CompareTag("Player")) return;
         if (_parentWeapon.type == Weapon.WeaponType.RANGED)
@@ -32,7 +42,7 @@ public class CombatCollision : MonoBehaviour
     
     private void OnTriggerEnter2D(Collider2D collision)
     {
-
+        print("Entro esto  " + collision.gameObject.name);
         if (!_fromPlayer && collision.gameObject.CompareTag("Enemy")) return;
         else if (_fromPlayer && collision.gameObject.CompareTag("Player")) return;
 
