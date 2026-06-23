@@ -9,9 +9,6 @@ public class CombatCollision : MonoBehaviour
 
     protected Proyectile arrow;
 
-    [SerializeField] 
-    private BoxCollider2D _collider;
-
     public virtual void Inittialize(Weapon _weapon , bool fromWho , float TimeAlive = 10.0f, Vector2 Size = default, Proyectile ArrowToDestroy = null)
     {
         _parentWeapon = _weapon;
@@ -33,7 +30,7 @@ public class CombatCollision : MonoBehaviour
     
     private void OnCollisionEnter2D(Collision2D collision)
     {
-
+        print("Entro esto  " + collision.gameObject.name);
         if (!_fromPlayer && collision.gameObject.CompareTag("Enemy")) return;
         else if (_fromPlayer && collision.gameObject.CompareTag("Player")) return;
         if (_parentWeapon.type == Weapon.WeaponType.RANGED)
@@ -45,7 +42,7 @@ public class CombatCollision : MonoBehaviour
     
     private void OnTriggerEnter2D(Collider2D collision)
     {
-
+        print("Entro esto  " + collision.gameObject.name);
         if (!_fromPlayer && collision.gameObject.CompareTag("Enemy")) return;
         else if (_fromPlayer && collision.gameObject.CompareTag("Player")) return;
 

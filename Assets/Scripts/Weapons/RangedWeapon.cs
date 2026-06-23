@@ -11,7 +11,7 @@ public class RangedWeapon : Weapon
     {
        
         
-        if (true /*_attackReady*/)
+        if (_attackReady)
         {
             
             _attackReady = false;
