@@ -38,10 +38,15 @@ public class InputComponent
     {
         if(player.IsAttacking() == false)
         {
-            if (player.IsGrounded())
+            // Modifique un poco la logica para que se pueda mover en el aire al saltar
+            // Ezequiel Totaro
+            Vector2 Movement = horizontal.action.ReadValue<Vector2>();
+
+            Debug.Log(player.IsGrounded());
+            if (/*player.IsGrounded()*/ true)
             {
 
-                movementComp.Move(horizontal.action.ReadValue<Vector2>());
+                movementComp.Move(new Vector2(Movement.x ,0));
   
                 
 
@@ -49,6 +54,10 @@ public class InputComponent
             if (jump.action.WasPerformedThisFrame() && player.IsGrounded())
             {
                 movementComp.Jump();
+            }
+            if (!player.IsGrounded()) 
+            {
+                movementComp.AddGravity(1.1f);
             }
 
         }

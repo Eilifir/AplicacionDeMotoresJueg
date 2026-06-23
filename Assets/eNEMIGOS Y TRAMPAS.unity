@@ -355,6 +355,7 @@ GameObject:
   - component: {fileID: 376973728}
   - component: {fileID: 376973731}
   - component: {fileID: 376973732}
+  - component: {fileID: 376973733}
   m_Layer: 3
   m_Name: Charger
   m_TagString: Enemy
@@ -458,7 +459,7 @@ SpriteRenderer:
   m_SortingOrder: 0
   m_Sprite: {fileID: 21300000, guid: c7f0b8e8a20d271449ddb716735cd664, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_FlipX: 0
+  m_FlipX: 1
   m_FlipY: 0
   m_DrawMode: 0
   m_Size: {x: 1, y: 1}
@@ -525,7 +526,7 @@ BoxCollider2D:
     m_Bits: 0
   m_ExcludeLayers:
     serializedVersion: 2
-    m_Bits: 0
+    m_Bits: 1024
   m_LayerOverridePriority: 0
   m_ForceSendLayers:
     serializedVersion: 2
@@ -568,11 +569,60 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   type: 2
+  _attackCd: 1
+  _entityControlling: {fileID: 376973725}
   _distanceOffset: 0
   Damage: 10
-  _collisionPrefab: {fileID: 0}
+  _collisionPrefab: {fileID: 1268605503798062989, guid: fa3471f48630b8245bc410f47939ca83, type: 3}
   WeaponSprite: {fileID: 0}
-  CollisionSize: {x: 0, y: 0}
+  CollisionSize: {x: 1.1, y: 1.1}
+  SelfActivate: 1
+--- !u!61 &376973733
+BoxCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 376973722}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 1
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
+  m_Offset: {x: 0, y: 0.09}
+  m_SpriteTilingProperty:
+    border: {x: 0, y: 0, z: 0, w: 0}
+    pivot: {x: 0.5, y: 0.5}
+    oldSize: {x: 2.56, y: 2.56}
+    newSize: {x: 1, y: 1}
+    adaptiveTilingThreshold: 0.5
+    drawMode: 0
+    adaptiveTiling: 0
+  m_AutoTiling: 0
+  m_Size: {x: 1, y: 1}
+  m_EdgeRadius: 0
 --- !u!1 &533613622
 GameObject:
   m_ObjectHideFlags: 0
@@ -1987,6 +2037,18 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 2326753368322914871, guid: 918a84e8e2d2f9a47a677f012a0ca10b, type: 3}
+      propertyPath: _attackCd
+      value: 0.2
+      objectReference: {fileID: 0}
+    - target: {fileID: 5091772376541461423, guid: 918a84e8e2d2f9a47a677f012a0ca10b, type: 3}
+      propertyPath: _attackCd
+      value: 0.1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5091772376541461423, guid: 918a84e8e2d2f9a47a677f012a0ca10b, type: 3}
+      propertyPath: SlashFedback
+      value: 
+      objectReference: {fileID: 950854950571729992, guid: deaa8a5b3bf93234182fcd09570ca31b, type: 3}
     - target: {fileID: 5091772376541461423, guid: 918a84e8e2d2f9a47a677f012a0ca10b, type: 3}
       propertyPath: CollisionSize.x
       value: 0.5
@@ -2034,6 +2096,14 @@ PrefabInstance:
     - target: {fileID: 5405971338394148017, guid: 918a84e8e2d2f9a47a677f012a0ca10b, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5427155263395429682, guid: 918a84e8e2d2f9a47a677f012a0ca10b, type: 3}
+      propertyPath: jumpStrength
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5427155263395429682, guid: 918a84e8e2d2f9a47a677f012a0ca10b, type: 3}
+      propertyPath: verticalSpeed
+      value: 100
       objectReference: {fileID: 0}
     - target: {fileID: 8533588702667496509, guid: 918a84e8e2d2f9a47a677f012a0ca10b, type: 3}
       propertyPath: m_Name

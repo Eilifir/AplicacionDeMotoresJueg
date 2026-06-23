@@ -1,4 +1,6 @@
-﻿using UnityEngine;
+﻿using System;
+using Unity.VisualScripting.FullSerializer;
+using UnityEngine;
 /*---------------------------------------------*/
 /* Este es el codigo que se encarga de todo el */
 /* movimineto, tanto del jugador como del      */
@@ -37,6 +39,22 @@ public class MovementComponent
     public void Jump()
     {
         rb.linearVelocity = new Vector3(rb.linearVelocity.x, 0f, 0f); //reset it to ensure same jump always
-        rb.AddForce(Vector3.up * handEntity.VerticalSpeed, ForceMode2D.Impulse);
+
+        //rb.linearVelocity = Vector2.up * handEntity.VerticalSpeed;
+        rb.AddForce(Vector3.up * handEntity.VerticalSpeed, ForceMode2D.Force);
     }
+
+
+
+
+    // Esto lo agrego Ezequiel Totaro
+    public void AddGravity(float grav)
+    {
+
+        if (rb.linearVelocityY < 0f) grav *= 10;
+
+        rb.AddForce(Vector3.down * grav, ForceMode2D.Force);
+        Debug.Log(rb.linearVelocityY);
+    }
+
 }
