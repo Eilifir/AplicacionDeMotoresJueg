@@ -87,6 +87,7 @@ public class Player : Entity
         foreach (Collider2D hit in hits)
         {
             if(hit.gameObject.CompareTag("Ground")) return true;
+            else if(hit.gameObject.CompareTag("Enemy")) return true;
         }
         return false;
     }

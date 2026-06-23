@@ -1,4 +1,5 @@
 ﻿using UnityEngine;
+using System.Collections;
 
 /*---------------------------------------------------*/
 /* Este codigo tiene que encargarse de controlar     */
@@ -14,13 +15,13 @@
 public class Enemy : Entity
 {
     //-------------------States----------------------//
-    private enum EnemyState { Patrol, Chase, Attack }
-    private EnemyState currentState;
+    protected enum EnemyState { Patrol, Chase, Attack }
+    [SerializeField]protected EnemyState currentState;
     //-------------Variables for tuning--------------//
     [SerializeField] private float attackRange;
     [SerializeField] private float attackCooldown;
     [SerializeField] protected float damage;
-    [SerializeField] private float attackCdTimer;
+    [SerializeField] private float attackCdTimer = 2;
     [SerializeField] private float rayDistance;
     [SerializeField] private float detectionRange;
     [SerializeField] private float edgeOffset;
@@ -42,7 +43,7 @@ public class Enemy : Entity
 	    moveComp = new MovementComponent(rb, this);
 	    boundDetection = new BoundsDetector(rayDistance, groundLayer, edgeOffset, wallLayer);
     	player = GameHandler.Instance.GetPlayer();
-    	playerDetector = new PlayerDetector(detectionRange, player, wallLayer, playerLayer, attackRange);
+    	playerDetector = new PlayerDetector(detectionRange, player, wallLayer, groundLayer, playerLayer, attackRange);
         healthComp.OnEntityDamaged += OnRecievedDamage;
 
 
@@ -70,7 +71,7 @@ public class Enemy : Entity
     {
         if (canAttack)
         {
-            base.Attack();      //Only used for cd
+            StartCoroutine(EnemyAttackCd());
         }
     }
 
@@ -84,21 +85,21 @@ public class Enemy : Entity
     
     	if(boundDetection.IsWallAhead(origin, patrolDirection) || !boundDetection.IsGroundAhead(origin, patrolDirection))
     	{
-        	patrolDirection = -patrolDirection;
+            patrolDirection = -patrolDirection;
     	}
        	moveComp.Move(patrolDirection);
     }
     private void Chase()
     {
     	Vector2 origin = transform.position;
-    	Vector2 directionToPlayer = new Vector2 (player.transform.position.x - origin.x, player.transform.position.y-origin.y);
+    	Vector2 directionToPlayer = new Vector2 (player.transform.position.x - origin.x, origin.y);
 	    directionToPlayer = directionToPlayer.normalized;
    	    if(!playerDetector.IsPlayerInRange(origin))
    	    {
        	    currentState = EnemyState.Patrol;
            	return;
        	}
-       	if(playerDetector.IsPlayerInAttackRange(origin))
+       	if(playerDetector.IsPlayerInAttackRange(origin) && canAttack)
        	{
            	currentState = EnemyState.Attack;
            	return;
@@ -106,5 +107,11 @@ public class Enemy : Entity
        	moveComp.Move(directionToPlayer);
     	//transform.localScale = new Vector3(Mathf.Sign(directionToPlayer.x), transform.localScale.y, transform.localScale.z);  This was used for flipping but i think it's better to move to moveComponent
     }
-    
+    private IEnumerator EnemyAttackCd()
+    {
+        canAttack = false;
+        yield return new WaitForSeconds(attackCdTimer);
+        canAttack = true;
+    }
+
 }

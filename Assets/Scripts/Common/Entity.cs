@@ -14,7 +14,7 @@ public abstract class Entity : MonoBehaviour
  
     [SerializeField] protected float verticalSpeed;
 
-    protected bool canAttack = true;
+    [SerializeField]protected bool canAttack = true;
 
     protected MovementComponent moveComp;
     protected CombatComponent combatComp;
@@ -36,16 +36,9 @@ public abstract class Entity : MonoBehaviour
 
     public virtual void Attack() 
     {
-        StartCoroutine(AttackCd());
 	    //do later the animations with an Ienumerator
  	    //TODO: combatComp.TryAttack();
     }
 
-    private IEnumerator AttackCd()
-    {
-        // Del cd se encargarian las armas, Lo desactivo ahora por que tira errores
-        canAttack = false;
-        yield return null; // new WaitForSeconds(attackCdTimer);
-        canAttack = true;
-    }
+
 }
