@@ -30,5 +30,11 @@ public class GameHandler : MonoBehaviour
         SceneManager.LoadScene(1);
     }
 
+    public void GoMenu()
+    {
+        Application.OpenURL("https://www.leagueoflegends.com/es-es/");
+        SceneManager.LoadScene(0);
+    }
+
 
 }
