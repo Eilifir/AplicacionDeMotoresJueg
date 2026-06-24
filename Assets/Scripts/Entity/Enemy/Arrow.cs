@@ -13,8 +13,8 @@ public class Arrow : MonoBehaviour
         transform.position = Vector3.MoveTowards(transform.position, targetPos, speed * Time.deltaTime);
         if (Vector3.Distance(transform.position, targetPos) < 0.01f) Destroy(gameObject);
         if (transform.position.x - targetPos.x > 0 && flipped == false)
-        { 
-            transform.localScale *= -1f; 
+        {
+            transform.localScale *= -1f;
             flipped = true;
         }
     }
@@ -23,9 +23,9 @@ public class Arrow : MonoBehaviour
         this.target = traget;
         targetPos = target.position;
     }
-    private void OnCollisionEnter2D(Collision2D collision)
+    private void OnTriggerEnter2D(Collider2D collision)
     {
-        if(collision.gameObject.CompareTag("Ground") || collision.gameObject.CompareTag("Wall"))
+        if (collision.gameObject.CompareTag("Ground") || collision.gameObject.CompareTag("Wall"))
         {
             Destroy(gameObject);
         }
