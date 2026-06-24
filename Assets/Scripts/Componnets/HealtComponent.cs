@@ -1,4 +1,5 @@
 using System.Collections;
+using System.Xml;
 using UnityEngine;
 
 
@@ -15,8 +16,10 @@ public class HealtComponent : MonoBehaviour
     private bool DamageCd = false;
 
     public delegate void entityDamaged(float RemainingLife);
+    public delegate void EntittyHealed(float newLife);
 
     public entityDamaged OnEntityDamaged = delegate { };
+    public EntittyHealed OnentityHealed  = delegate { };
 
     private void Start()
     {
@@ -30,7 +33,7 @@ public class HealtComponent : MonoBehaviour
         StartCoroutine(DamageCD());
         CurrentLife -= DamageTaken;
         OnEntityDamaged?.Invoke(CurrentLife);
-   
+        
     }
 
 
@@ -41,6 +44,7 @@ public class HealtComponent : MonoBehaviour
         {
             CurrentLife = MaxLife;
         }
+        OnentityHealed?.Invoke(CurrentLife);
     }
 
     public Entity GetEntity() 
