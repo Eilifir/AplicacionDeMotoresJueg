@@ -279,7 +279,7 @@ Transform:
   m_GameObject: {fileID: 6950727738986297820}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: -1.6, z: 0}
+  m_LocalPosition: {x: 0, y: -1.7, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -350,7 +350,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: -2749159760799965055, guid: 34c8b331c1173a24bb5f9eb965afdfc2, type: 3}
+  m_Sprite: {fileID: -2971126605386495023, guid: 2d636bd9b80b4b149bcbb641f4b1eb6c, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -719,7 +719,7 @@ PrefabInstance:
     - target: {fileID: 4101775217963108881, guid: 8f1257bdb8b0b9e4a80e89866776f813, type: 3}
       propertyPath: WeaponSprite
       value: 
-      objectReference: {fileID: -2749159760799965055, guid: 34c8b331c1173a24bb5f9eb965afdfc2, type: 3}
+      objectReference: {fileID: -2971126605386495023, guid: 2d636bd9b80b4b149bcbb641f4b1eb6c, type: 3}
     - target: {fileID: 4101775217963108881, guid: 8f1257bdb8b0b9e4a80e89866776f813, type: 3}
       propertyPath: CollisionSize.x
       value: 0.5
