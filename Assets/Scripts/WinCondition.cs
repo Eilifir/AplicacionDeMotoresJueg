@@ -1,13 +1,27 @@
+using System.Collections;
 using UnityEngine;
 
 public class WinCondition : MonoBehaviour
 {
+    [SerializeField] Animator _animator;
+
 
     private void OnTriggerEnter2D(Collider2D other)
     {
         if (other.gameObject.CompareTag("Player"))
         {
-            LevelManager.Instance.GoToNextLevel();
+            StartCoroutine(winanim());
         }
+    }
+
+
+    private IEnumerator winanim()
+    {
+
+        _animator.SetTrigger("Won");
+
+        yield return new WaitForSeconds(1.0f);
+        LevelManager.Instance.GoToNextLevel();
+
     }
 }
