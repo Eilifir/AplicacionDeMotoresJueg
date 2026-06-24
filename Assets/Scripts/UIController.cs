@@ -10,6 +10,7 @@ public class UIController
     public void Initialize(HealtComponent HealComp , AdvancedCombatController Combat)
     {
         HealComp.OnEntityDamaged += UpdateLife;
+        HealComp.OnentityHealed += UpdateLife;
         MaxLife = HealComp.MaxLife;
 
         Combat.OnWeaponChanged += ChangeWeaponSprite;
