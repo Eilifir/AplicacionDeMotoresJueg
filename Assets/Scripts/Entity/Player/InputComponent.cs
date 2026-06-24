@@ -1,4 +1,5 @@
 
+using System;
 using Unity.VisualScripting.FullSerializer;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -40,6 +41,7 @@ public class InputComponent
         {
             movementComp.Move(new Vector2(horizontal.action.ReadValue<Vector2>().x, 0));
 
+            Debug.Log(player.IsGrounded());
             if (jump.action.WasPerformedThisFrame() && player.IsGrounded())
             {
                 movementComp.Jump();
