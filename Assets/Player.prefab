@@ -721,6 +721,14 @@ PrefabInstance:
       value: 
       objectReference: {fileID: -2749159760799965055, guid: 34c8b331c1173a24bb5f9eb965afdfc2, type: 3}
     - target: {fileID: 4101775217963108881, guid: 8f1257bdb8b0b9e4a80e89866776f813, type: 3}
+      propertyPath: CollisionSize.x
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 4101775217963108881, guid: 8f1257bdb8b0b9e4a80e89866776f813, type: 3}
+      propertyPath: CollisionSize.y
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 4101775217963108881, guid: 8f1257bdb8b0b9e4a80e89866776f813, type: 3}
       propertyPath: _distanceOffset
       value: 0.5
       objectReference: {fileID: 0}
