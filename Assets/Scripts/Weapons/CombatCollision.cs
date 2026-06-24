@@ -37,7 +37,7 @@ public class CombatCollision : MonoBehaviour
         {
              arrow.Obliterate();
         }
-
+        
     }
     
     private void OnTriggerEnter2D(Collider2D collision)
@@ -45,21 +45,14 @@ public class CombatCollision : MonoBehaviour
         print("Entro esto  " + collision.gameObject.name);
         if (!_fromPlayer && collision.gameObject.CompareTag("Enemy")) return;
         else if (_fromPlayer && collision.gameObject.CompareTag("Player")) return;
-
         if (collision.gameObject.TryGetComponent<HealtComponent>(out HealtComponent HealComp))
         {
-            
              HealComp.TakeDamage(_parentWeapon.Damage);
             if (_parentWeapon.type == Weapon.WeaponType.RANGED)
             {
                 arrow.Obliterate();
             }
         }
-        
-  
- 
+        else if (collision.gameObject.CompareTag("Ground")) arrow.Obliterate();
     }
-
-
-
 }

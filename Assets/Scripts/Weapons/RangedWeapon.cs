@@ -31,6 +31,7 @@ public class RangedWeapon : Weapon
         _insProyectile.Init(this, who, 10);
 
         Vector2 position = (Vector2)_entityControlling.transform.position + (new Vector2(Direction ,0) * _distanceOffset);
+        position.y += 0.1f;     //para evitar que colisione de una con el suelo y se rompa
         _insProyectile.transform.position = position;
 
         //CAMBIAR DEFAULTDIR CON LA QUE SE SOBREESCRIBA

@@ -10,7 +10,7 @@ using System.Collections;
 public abstract class Entity : MonoBehaviour
 {
     [SerializeField] protected float speed;
-    [SerializeField] private float damageCd;
+    //[SerializeField] private float damageCd;
  
     [SerializeField] protected float verticalSpeed;
 
