@@ -31,7 +31,7 @@ public class Enemy : Entity
     //-----------------References--------------------//
     protected Rigidbody2D rb;
     private Vector2 patrolDirection = Vector2.right;
-    protected PlayerDetector playerDetector;
+    [SerializeField]protected PlayerDetector playerDetector;
     protected Player player;
     BoundsDetector boundDetection;
 
