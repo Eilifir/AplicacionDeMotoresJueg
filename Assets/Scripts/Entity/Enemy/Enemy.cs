@@ -22,8 +22,8 @@ public class Enemy : Entity
     [SerializeField] private float attackCooldown;
     [SerializeField] protected float damage;
     [SerializeField] private float attackCdTimer = 2;
-    [SerializeField] private float rayDistance;
-    [SerializeField] private float detectionRange;
+    [SerializeField] private float rayDistance;         //Bound detector
+    [SerializeField] private float detectionRange;      //Player detector
     [SerializeField] private float edgeOffset;
     [SerializeField] private LayerMask groundLayer;
     [SerializeField] private LayerMask wallLayer;
