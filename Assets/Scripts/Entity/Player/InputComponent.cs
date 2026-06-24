@@ -36,19 +36,16 @@ public class InputComponent
     
     public void GetInputs()
     {
-        if(player.IsAttacking() == false)
+        if (player.IsAttacking() == false)
         {
-            if (player.IsGrounded())
-            {
-                movementComp.Move(new Vector2 (horizontal.action.ReadValue<Vector2>().x, 0));
-            }
+            movementComp.Move(new Vector2(horizontal.action.ReadValue<Vector2>().x, 0));
+
             if (jump.action.WasPerformedThisFrame() && player.IsGrounded())
             {
                 movementComp.Jump();
             }
-
         }
-        if(attackInput.action.WasPerformedThisFrame())
+        if (attackInput.action.WasPerformedThisFrame())
         {
             aimDir = attackInput.action.ReadValue<Vector2>();
             Combat.ChangeDir(aimDir);
