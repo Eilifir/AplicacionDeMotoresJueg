@@ -852,13 +852,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   type: 2
   _attackCd: 1
-  _entityControlling: {fileID: 0}
+  _entityControlling: {fileID: 376973725}
   _distanceOffset: 0
   Damage: 10
-  _collisionPrefab: {fileID: 0}
+  _collisionPrefab: {fileID: 1268605503798062989, guid: fa3471f48630b8245bc410f47939ca83, type: 3}
   WeaponSprite: {fileID: 0}
   CollisionSize: {x: 0.75, y: 0.75}
-  SelfActivate: 0
+  SelfActivate: 1
 --- !u!1 &394567172
 GameObject:
   m_ObjectHideFlags: 0
