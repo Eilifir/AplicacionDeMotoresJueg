@@ -1,3 +1,4 @@
+using UnityEditorInternal;
 using UnityEngine;
 using UnityEngine.InputSystem;
 /*------------------------------------------------------*/
@@ -66,6 +67,8 @@ public class Player : Entity
         
         inputComp.GetInputs();
         _animator.CustomUpdate();
+
+        print(IsGrounded());
     }
     public override void Attack()
     {
@@ -75,8 +78,11 @@ public class Player : Entity
 
     public override void Die()
     {
-            GameHandler.Instance.RestartLevel();
+            LevelManager.Instance.RestartCurrentLevel();
     }
+
+    
+
 
     protected AdvancedCombatController CombatComponent;
 
@@ -97,4 +103,10 @@ public class Player : Entity
         return false;
     }
     #endregion
+
+    private void OnDrawGizmos()
+    {
+        Gizmos.DrawWireSphere(groundCheck.position, 0.2f);
+    }
+
 }

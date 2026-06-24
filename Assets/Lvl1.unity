@@ -167,6 +167,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 6993037109460706934, guid: 918a84e8e2d2f9a47a677f012a0ca10b, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -1.7
+      objectReference: {fileID: 0}
     - target: {fileID: 8533588702667496509, guid: 918a84e8e2d2f9a47a677f012a0ca10b, type: 3}
       propertyPath: m_Name
       value: Player
@@ -187,7 +191,7 @@ GameObject:
   - component: {fileID: 612840428}
   - component: {fileID: 612840430}
   - component: {fileID: 612840429}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Tilemap
   m_TagString: Untagged
   m_Icon: {fileID: 0}
