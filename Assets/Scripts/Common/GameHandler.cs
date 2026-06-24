@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.SceneManagement;
+
 //Practicamente se explica solo, pero basicamente es una forma de poder agarrar al player sin usar Find object y poder resetar escena
 
 
@@ -23,15 +24,11 @@ public class GameHandler : MonoBehaviour
         return player;
     }
 
-    public void RestartLevel() 
+
+    public void StartGame()
     {
-        SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+        SceneManager.LoadScene(1);
     }
 
 
-
-    
-
-
-    //public void NextLevel() { } Kinda useless since we only have main menu and the level
 }
