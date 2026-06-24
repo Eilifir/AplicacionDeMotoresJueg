@@ -50,6 +50,6 @@ MonoBehaviour:
   _distanceOffset: 0
   Damage: 10
   _collisionPrefab: {fileID: 1268605503798062989, guid: fa3471f48630b8245bc410f47939ca83, type: 3}
-  WeaponSprite: {fileID: 0}
+  WeaponSprite: {fileID: -2971126605386495023, guid: 2d636bd9b80b4b149bcbb641f4b1eb6c, type: 3}
   CollisionSize: {x: 0, y: 0}
   SlashFedback: {fileID: 950854950571729992, guid: deaa8a5b3bf93234182fcd09570ca31b, type: 3}
