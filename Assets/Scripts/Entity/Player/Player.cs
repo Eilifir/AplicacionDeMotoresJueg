@@ -94,7 +94,7 @@ public class Player : Entity
     }
     public bool IsGrounded()
     {
-        Collider2D[] hits = Physics2D.OverlapCircleAll(groundCheck.position, 0.2f);
+        Collider2D[] hits = Physics2D.OverlapCircleAll(groundCheck.position, 0.15f);
         foreach (Collider2D hit in hits)
         {
             if(hit.gameObject.CompareTag("Ground")) return true;

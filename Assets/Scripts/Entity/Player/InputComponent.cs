@@ -46,6 +46,10 @@ public class InputComponent
             {
                 movementComp.Jump();
             }
+            if (jump.action.WasReleasedThisFrame()) 
+            {
+                movementComp.CancelJump();
+            }
         }
         if (attackInput.action.WasPerformedThisFrame())
         {

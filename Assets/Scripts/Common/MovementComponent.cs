@@ -1,4 +1,5 @@
-﻿using UnityEngine;
+﻿using System;
+using UnityEngine;
 /*---------------------------------------------*/
 /* Este es el codigo que se encarga de todo el */
 /* movimineto, tanto del jugador como del      */
@@ -39,5 +40,10 @@ public class MovementComponent
     {
         Debug.Log("test");
         rb.linearVelocity= new Vector2(rb.linearVelocity.x, handEntity.VerticalSpeed);
+    }
+
+    internal void CancelJump()
+    {
+        if (rb.linearVelocityY > 0f) { rb.linearVelocityY = rb.linearVelocityY / 2; }
     }
 }
