@@ -3,7 +3,7 @@ using System.Xml;
 using UnityEngine;
 
 
-public class HealtComponent : MonoBehaviour
+public class HealtComponent : MonoBehaviour, IDamageable, IHealable
 {
     [SerializeField]
     private float CurrentLife;
@@ -33,7 +33,6 @@ public class HealtComponent : MonoBehaviour
         StartCoroutine(DamageCD());
         CurrentLife -= DamageTaken;
         OnEntityDamaged?.Invoke(CurrentLife);
-        
     }
 
 

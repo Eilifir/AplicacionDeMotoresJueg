@@ -26,7 +26,8 @@ public class BrandTrap : MonoBehaviour
             if (!triggered)
             StartCoroutine(ActivateBrandTrap());
         if (active)
-            collision.GetComponent<HealtComponent>().TakeDamage(damage);
+            if(collision.TryGetComponent<IDamageable>(out IDamageable damageable))
+                damageable.TakeDamage(damage);
     }
     private IEnumerator ActivateBrandTrap()
     {
