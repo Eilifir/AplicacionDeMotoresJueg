@@ -31,7 +31,8 @@ public class Arrow : MonoBehaviour
         }
         else if (collision.gameObject.CompareTag("Player"))
         {
-            collision.gameObject.GetComponent<HealtComponent>().TakeDamage(damage);
+            if(collision.TryGetComponent<IDamageable>(out IDamageable damageable))
+                damageable.TakeDamage(damage);
         }
     }
 }

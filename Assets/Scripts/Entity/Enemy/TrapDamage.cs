@@ -5,7 +5,8 @@ public class EnemyDamage : MonoBehaviour // El jugador va a recibir daño cada ve
     [SerializeField] private float damage;
     protected virtual void OnTriggerEnter2D(Collider2D collision)
     {
-        if (collision.CompareTag ("Player"))
-            collision.GetComponent<HealtComponent>().TakeDamage(damage);
+        if (collision.CompareTag("Player"))
+            if (collision.TryGetComponent<IDamageable>(out IDamageable damageable))
+                damageable.TakeDamage(damage);
     }
 }

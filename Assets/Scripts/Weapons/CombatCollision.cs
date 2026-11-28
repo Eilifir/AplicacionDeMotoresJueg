@@ -45,9 +45,9 @@ public class CombatCollision : MonoBehaviour
         print("Entro esto  " + collision.gameObject.name);
         if (!_fromPlayer && collision.gameObject.CompareTag("Enemy")) return;
         else if (_fromPlayer && collision.gameObject.CompareTag("Player")) return;
-        if (collision.gameObject.TryGetComponent<HealtComponent>(out HealtComponent HealComp))
+        if (collision.gameObject.TryGetComponent<IDamageable>(out IDamageable damageable))
         {
-             HealComp.TakeDamage(_parentWeapon.Damage);
+             damageable.TakeDamage(_parentWeapon.Damage);
             if (_parentWeapon.type == Weapon.WeaponType.RANGED)
             {
                 arrow.Obliterate();
