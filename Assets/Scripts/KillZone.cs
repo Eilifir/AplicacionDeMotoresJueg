@@ -7,7 +7,7 @@ public class KillZone : MonoBehaviour
     {
         if (other.gameObject.CompareTag("Player"))
         {
-            LevelManager.Instance.RestartCurrentLevel();
+            EventManager<GameEvent>.Publish(GameEvent.PlayerDied, new PlayerDied());
         }
     }
 }

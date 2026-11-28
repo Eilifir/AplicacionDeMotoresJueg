@@ -4,8 +4,7 @@ using UnityEngine;
 public class WinCondition : MonoBehaviour
 {
     [SerializeField] Animator _animator;
-
-
+    
     private void OnTriggerEnter2D(Collider2D other)
     {
         if (other.gameObject.CompareTag("Player"))
@@ -21,7 +20,6 @@ public class WinCondition : MonoBehaviour
         _animator.SetTrigger("Won");
 
         yield return new WaitForSeconds(1.0f);
-        LevelManager.Instance.GoToNextLevel();
-
+        EventManager<GameEvent>.Publish(GameEvent.LevelWon, new LevelWon());
     }
 }

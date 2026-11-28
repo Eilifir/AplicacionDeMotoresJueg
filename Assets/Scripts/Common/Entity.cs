@@ -23,7 +23,7 @@ public abstract class Entity : MonoBehaviour
     public float Speed => speed;
     public float VerticalSpeed => verticalSpeed;
 
-    public void OnRecievedDamage(float RemainingLife)
+    protected virtual void OnRecievedDamage(float RemainingLife)
     {
         if (RemainingLife <= 0) Die();
     }

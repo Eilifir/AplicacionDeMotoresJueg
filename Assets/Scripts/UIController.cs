@@ -1,30 +1,32 @@
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.UI;
 
 [System.Serializable]
-public class UIController
+public class UIController : IDisposable
 {
     [SerializeField] private Image LifeBar;
     [SerializeField] private Image WeaponSprite;
     private float MaxLife;
     public void Initialize(HealtComponent HealComp , AdvancedCombatController Combat)
     {
-        HealComp.OnEntityDamaged += UpdateLife;
-        HealComp.OnentityHealed += UpdateLife;
-        MaxLife = HealComp.MaxLife;
-
         Combat.OnWeaponChanged += ChangeWeaponSprite;
-        
+        EventManager<GameEvent>.Subscribe<PlayerHealtChanged>(GameEvent.PlayerHealthChanged, UpdateLife);
     }
 
-    public void UpdateLife(float current)
+    public void UpdateLife(PlayerHealtChanged data)
     {
-        LifeBar.fillAmount = current / MaxLife ;
+        LifeBar.fillAmount = data.Current / data.Max;
     }
 
     public void ChangeWeaponSprite(Sprite newSprite =  null , int Index = 0)
     {
         WeaponSprite.sprite = newSprite;
+    }
+
+    public void Dispose()
+    {
+        EventManager<GameEvent>.Unsubscribe<PlayerHealtChanged>(GameEvent.PlayerHealthChanged, UpdateLife);
     }
 
 }
