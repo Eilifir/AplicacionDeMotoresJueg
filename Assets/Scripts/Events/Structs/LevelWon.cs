@@ -1,0 +1,5 @@
+//THIS IS AN EMPTY SCRIPT FOR EVENT MANAGER TO FUNCTION
+public struct LevelWon
+{
+    
+}

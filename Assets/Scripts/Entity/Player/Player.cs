@@ -55,6 +55,7 @@ public class Player : Entity
         inputComp = new InputComponent(this, actions, moveComp, AdCombatComp);
 
         healthComp.OnEntityDamaged += OnRecievedDamage;
+        healthComp.OnentityHealed += OnHeal;
 
         UiComp.Initialize(healthComp , AdCombatComp);
 
@@ -78,12 +79,24 @@ public class Player : Entity
 
     public override void Die()
     {
-            LevelManager.Instance.RestartCurrentLevel();
+        EventManager<GameEvent>.Publish(GameEvent.PlayerDied, new PlayerDied());
     }
 
-    
-
-
+    protected override void OnRecievedDamage(float RemainingLife)
+    {
+        base.OnRecievedDamage(RemainingLife);
+        var healthStruct = new PlayerHealtChanged(RemainingLife, healthComp.MaxLife);
+        EventManager<GameEvent>.Publish<PlayerHealtChanged>(GameEvent.PlayerHealthChanged, healthStruct);
+    }
+    private void OnHeal(float newLife)
+    {
+        var healthStruct = new PlayerHealtChanged(newLife, healthComp.MaxLife);
+        EventManager<GameEvent>.Publish<PlayerHealtChanged>(GameEvent.PlayerHealthChanged, healthStruct);
+    }
+    private void OnDestroy()
+    {
+        UiComp.Dispose();
+    }
     protected AdvancedCombatController CombatComponent;
 
     #region Checkeos de "estado"
