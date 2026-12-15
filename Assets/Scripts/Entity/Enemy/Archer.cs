@@ -13,7 +13,7 @@ public class Archer : Enemy
     protected override void Update()
     {
         base.Update();
-        if(Vector2.Distance(transform.position, player.transform.position) < 2f && canDash)
+        if(Vector2.Distance(transform.position, GameHandler.Instance.player.transform.position) < 2f && canDash)
         {
             BackwardDash();
             StartCoroutine(DashCd());
@@ -40,7 +40,7 @@ public class Archer : Enemy
         }
     }
 
-    public override void Attack()
+    public override void Attack(Vector2 dir = default)
     {
         if (!canAttack) return;
         animator.SetBool("Attacking", true);

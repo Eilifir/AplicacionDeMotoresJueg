@@ -23,7 +23,7 @@ public class Swordsman : Enemy
             animator.SetBool("moving", false);
         }
     }
-    public override void Attack()
+    public override void Attack(Vector2 dir = default)
     {
         if (!canAttack || performingCombo)
             return;

@@ -3,7 +3,7 @@ using UnityEngine;
 
 
 [System.Serializable]
-public class AnimationManager 
+public class AnimationManager : IUpdatable
 {
     private Rigidbody2D _rigidbody;
     private Animator _animatorComponent;
@@ -15,12 +15,6 @@ public class AnimationManager
         
     }
 
-    public void CustomUpdate()
-    {
-        Vector2 Movement = _rigidbody.linearVelocity;
-        _animatorComponent.SetInteger("VertVel" , (int)Movement.y);
-        _animatorComponent.SetBool("Moving" , (Movement.x != 1));
-    }
 
     public void ChangedWeapon(Sprite WeaponSprite , int WeaponIndex)
     {
@@ -29,4 +23,10 @@ public class AnimationManager
         
     }
 
+    public void Update()
+    {
+        Vector2 Movement = _rigidbody.linearVelocity;
+        _animatorComponent.SetInteger("VertVel", (int)Movement.y);
+        _animatorComponent.SetBool("Moving", (Movement.x != 1));
+    }
 }
