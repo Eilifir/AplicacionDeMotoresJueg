@@ -29,11 +29,9 @@ public class MovementComponent : IUpdatable
 
     public void Move(Vector2 direction) 
     {
-        HorizontalVelocity += direction.x * Acceleration * Time.deltaTime;
-
-        HorizontalVelocity = Mathf.Clamp(HorizontalVelocity, -handEntity.Speed, handEntity.Speed);
-
-        TryFLip(direction.x);
+        rb.linearVelocity = new Vector2(direction.x * handEntity.Speed, rb.linearVelocity.y);
+        if (direction.x > 0f && !isFacingRight)
+            TryFLip(direction.x);
     }
     public void Move(float direction)
     {
