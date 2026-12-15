@@ -7,7 +7,7 @@ public class Charger : Enemy
     [SerializeField] private float chargeWindUpTime;
     private Vector2 targetPos;
 
-    public override void Attack()
+    public override void Attack(Vector2 dir = default)
     {
         Debug.Log("Called attack");
         if(canAttack)

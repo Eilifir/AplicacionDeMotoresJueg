@@ -67,7 +67,7 @@ public class Enemy : Entity
 
     }
 
-    public override void Attack()
+    public override void Attack(Vector2 dir = default)
     {
         if (canAttack)
         {

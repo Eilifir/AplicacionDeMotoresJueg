@@ -24,7 +24,6 @@ public class Player : Entity
     [SerializeField] private InputActionReference attackInput;
     [SerializeField] private InputActionReference changeWeapon;
     //--------------------References-------------------//
-    [SerializeField] private Transform groundCheck;
 
     [SerializeField]private InputComponent inputComp;
     private Rigidbody2D rb;
@@ -34,6 +33,7 @@ public class Player : Entity
     private AnimationManager _animator;
 
     [SerializeField] UIController UiComp;
+    protected AdvancedCombatController CombatComponent;
 
     #endregion
 
@@ -45,6 +45,7 @@ public class Player : Entity
         actions.changeWeapon = changeWeapon;
         rb = GetComponent<Rigidbody2D>();
         moveComp = new MovementComponent(rb,this);
+
         GameHandler.Instance.player = this;
         
         
@@ -66,14 +67,15 @@ public class Player : Entity
     private void Update()
     {
         
-        inputComp.GetInputs();
-        _animator.CustomUpdate();
+        inputComp.Update();
+        _animator.Update();
+        moveComp.Update();
 
-        print(IsGrounded());
     }
-    public override void Attack()
+    public override void Attack(Vector2 attackdirection)
     {
-        base.Attack();
+        if (IsAttacking()) { return; }
+        combatComp.ChangeDir(attackdirection);
         AdCombatComp.TryAttack();
     }
 
@@ -97,29 +99,6 @@ public class Player : Entity
     {
         UiComp.Dispose();
     }
-    protected AdvancedCombatController CombatComponent;
 
-    #region Checkeos de "estado"
-    public bool IsAttacking()
-    {
-        if(!canAttack) { return true; }
-        return false;
-    }
-    public bool IsGrounded()
-    {
-        Collider2D[] hits = Physics2D.OverlapCircleAll(groundCheck.position, 0.15f);
-        foreach (Collider2D hit in hits)
-        {
-            if(hit.gameObject.CompareTag("Ground")) return true;
-            else if(hit.gameObject.CompareTag("Enemy")) return true;
-        }
-        return false;
-    }
-    #endregion
-
-    private void OnDrawGizmos()
-    {
-        Gizmos.DrawWireSphere(groundCheck.position, 0.2f);
-    }
 
 }

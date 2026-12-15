@@ -16,9 +16,11 @@ public abstract class Entity : MonoBehaviour
 
     [SerializeField]protected bool canAttack = true;
 
+    [SerializeField]
     protected MovementComponent moveComp;
     protected CombatComponent combatComp;
     protected HealtComponent healthComp;
+    [SerializeField] private Transform groundCheck;
 
     public float Speed => speed;
     public float VerticalSpeed => verticalSpeed;
@@ -34,11 +36,21 @@ public abstract class Entity : MonoBehaviour
  	Destroy(gameObject);
     }
 
-    public virtual void Attack() 
+    public abstract void Attack(Vector2 direction = default);
+
+    public bool IsGrounded()
     {
-	    //do later the animations with an Ienumerator
- 	    //TODO: combatComp.TryAttack();
+        Collider2D[] hits = Physics2D.OverlapCircleAll(groundCheck.position, 0.15f);
+        foreach (Collider2D hit in hits)
+        {
+            if (hit.gameObject.CompareTag("Ground")) return true;
+            else if (hit.gameObject.CompareTag("Enemy")) return true;
+        }
+        return false;
     }
-
-
+    public bool IsAttacking()
+    {
+        if (!canAttack) { return true; }
+        return false;
+    }
 }
