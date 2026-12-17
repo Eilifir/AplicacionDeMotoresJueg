@@ -10,7 +10,7 @@ using System.Collections;
 /*  -Accionar cada estado (tipo que ataque en ataque */
 /*   pesiga en chase, y patrulle en patrol)          */
 /*                                                   */
-/* Persona a cagar a pedos si falla: Fede            */
+/* TPFinal - Federico Viel                           */
 /*---------------------------------------------------*/
 public class Enemy : Entity
 {
@@ -22,8 +22,8 @@ public class Enemy : Entity
     [SerializeField] private float attackCooldown;
     [SerializeField] protected float damage;
     [SerializeField] private float attackCdTimer = 2;
-    [SerializeField] private float rayDistance;         //Bound detector
-    [SerializeField] private float detectionRange;      //Player detector
+    [SerializeField] private float boundsRayDistance;
+    [SerializeField] private float playerDetectionRange;
     [SerializeField] private float edgeOffset;
     [SerializeField] private LayerMask groundLayer;
     [SerializeField] private LayerMask wallLayer;
@@ -37,28 +37,24 @@ public class Enemy : Entity
 
     protected void Start() 
     {
-
-        healthComp = GetComponent<HealtComponent>();
+        player = GameHandler.Instance.GetPlayer();
         rb = GetComponent<Rigidbody2D>();
+        healthComp = GetComponent<HealtComponent>();
 	    moveComp = new MovementComponent(rb, this);
-	    boundDetection = new BoundsDetector(rayDistance, groundLayer, edgeOffset, wallLayer);
-    	player = GameHandler.Instance.GetPlayer();
-    	playerDetector = new PlayerDetector(detectionRange, player, wallLayer, groundLayer, playerLayer, attackRange);
+	    boundDetection = new BoundsDetector(boundsRayDistance, groundLayer, edgeOffset, wallLayer);
+        playerDetector = new PlayerDetector(playerDetectionRange, player, wallLayer, groundLayer, playerLayer, attackRange);
         healthComp.OnEntityDamaged += OnRecievedDamage;
-
-
     }
     protected virtual void Update()
     {
-    Vector2 origin = transform.position;
-    if (playerDetector.IsPlayerInRange(origin) && currentState != EnemyState.Attack)
+        Vector2 origin = transform.position;
+        if (playerDetector.IsPlayerInRange(origin) && currentState != EnemyState.Attack)
         	currentState = EnemyState.Chase;
-    else if (!playerDetector.IsPlayerInRange(origin))
-    {
-        currentState = EnemyState.Patrol;
-    }
-    
-    switch (currentState)
+        else if (!playerDetector.IsPlayerInRange(origin))
+        {
+            currentState = EnemyState.Patrol;
+        }
+        switch (currentState)
     	{
         	case EnemyState.Patrol: Patrol(); break;
         	case EnemyState.Chase: Chase(); break;
@@ -71,18 +67,18 @@ public class Enemy : Entity
     {
         if (canAttack)
         {
+            new Vector2(0, rb.linearVelocity.y);
             StartCoroutine(EnemyAttackCd());
         }
     }
 
     public override void Die()
     {
-	base.Die();
+	    base.Die();
     }
     private void Patrol()
     {
     	Vector2 origin = transform.position;
-    
     	if(boundDetection.IsWallAhead(origin, patrolDirection) || !boundDetection.IsGroundAhead(origin, patrolDirection))
     	{
             patrolDirection = -patrolDirection;
@@ -92,26 +88,31 @@ public class Enemy : Entity
     private void Chase()
     {
     	Vector2 origin = transform.position;
-    	Vector2 directionToPlayer = new Vector2 (player.transform.position.x - origin.x, origin.y);
-	    directionToPlayer = directionToPlayer.normalized;
-   	    if(!playerDetector.IsPlayerInRange(origin))
-   	    {
-       	    currentState = EnemyState.Patrol;
-           	return;
-       	}
-       	if(playerDetector.IsPlayerInAttackRange(origin) && canAttack)
-       	{
-           	currentState = EnemyState.Attack;
-           	return;
-       	}
+        if (!playerDetector.IsPlayerInRange(origin))
+        {
+            currentState = EnemyState.Patrol;
+            return;
+        }
+        if (playerDetector.IsPlayerInAttackRange(origin) && canAttack)
+        {
+            currentState = EnemyState.Attack;
+            return;
+        }
+        float dirX = Mathf.Sign(player.transform.position.x - origin.x);
+        Vector2 directionToPlayer = new Vector2 (dirX, 0);
+        if (boundDetection.IsWallAhead(origin, directionToPlayer) || !boundDetection.IsGroundAhead(origin, directionToPlayer))
+        {
+            rb.linearVelocity = new Vector2 (0, rb.linearVelocity.y);
+            return;
+        }
        	moveComp.Move(directionToPlayer);
-    	//transform.localScale = new Vector3(Mathf.Sign(directionToPlayer.x), transform.localScale.y, transform.localScale.z);  This was used for flipping but i think it's better to move to moveComponent
     }
     private IEnumerator EnemyAttackCd()
     {
         canAttack = false;
         yield return new WaitForSeconds(attackCdTimer);
         canAttack = true;
+        currentState = EnemyState.Chase;
     }
 
 }

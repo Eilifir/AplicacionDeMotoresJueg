@@ -25,13 +25,15 @@ public class BoundsDetector
 
     public bool IsWallAhead(Vector2 origin, Vector2 direction)
     {
-    	RaycastHit2D hit = Physics2D.Raycast(origin, direction, rayDistance, wallLayer);
+        Debug.DrawRay(origin, direction * rayDistance, Color.red);
+        RaycastHit2D hit = Physics2D.Raycast(origin, direction, rayDistance, wallLayer);
     	return hit.collider != null;
     }
     public bool IsGroundAhead(Vector2 origin, Vector2 direction)
     {
     	Vector2 edgeOrigin = origin + direction * edgeOffset;
-    	RaycastHit2D hit = Physics2D.Raycast(edgeOrigin, Vector2.down, rayDistance, groundLayer);
+        Debug.DrawRay(edgeOrigin, Vector2.down * rayDistance, Color.green);
+        RaycastHit2D hit = Physics2D.Raycast(edgeOrigin, Vector2.down, rayDistance, groundLayer);
     	return hit.collider != null;
     }
 }

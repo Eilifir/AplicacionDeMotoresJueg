@@ -107,13 +107,14 @@ MonoBehaviour:
   speed: 3
   verticalSpeed: 0
   canAttack: 1
+  groundCheck: {fileID: 0}
   currentState: 0
   attackRange: 5
   attackCooldown: 2
   damage: 2
   attackCdTimer: 2
-  rayDistance: 2
-  detectionRange: 5
+  boundsRayDistance: 0.75
+  playerDetectionRange: 0.75
   edgeOffset: 0
   groundLayer:
     serializedVersion: 2

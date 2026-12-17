@@ -23,27 +23,32 @@ public class MovementComponent : IUpdatable
     {
 	    this.rb = rb;
 	    handEntity = entity;
-        Deceleration = entity.Speed / 4;
-        Acceleration = entity.Speed ;
+        Deceleration = entity.Speed * 10f;
+        Acceleration = entity.Speed * 10f;
     }
 
     public void Move(Vector2 direction) 
     {
         rb.linearVelocity = new Vector2(direction.x * handEntity.Speed, rb.linearVelocity.y);
-        if (direction.x > 0f && !isFacingRight)
-            TryFLip(direction.x);
+        TryFLip(direction.x);
     }
     public void Move(float direction)
     {
-
-        if (handEntity.IsAttacking()) return;
-
-        float ExtraFriction = handEntity.IsGrounded() ? (Deceleration + Deceleration) : 0;
-        HorizontalVelocity = Mathf.MoveTowards(HorizontalVelocity, 0, (Deceleration  + ExtraFriction)* Time.deltaTime);
-
-        HorizontalVelocity += direction * Acceleration * Time.deltaTime;
-
-        HorizontalVelocity = Mathf.Clamp(HorizontalVelocity, -handEntity.Speed, handEntity.Speed);
+        if (handEntity.IsAttacking())
+        {
+            HorizontalVelocity = 0;
+            return;
+        }
+        float targetSpeed = direction * handEntity.Speed;
+        if (Mathf.Abs(direction) > 0.01f)
+        {
+            HorizontalVelocity = Mathf.MoveTowards(HorizontalVelocity, targetSpeed, Acceleration * Time.deltaTime);
+        }
+        else
+        {
+            float decel = handEntity.IsGrounded() ? Deceleration : Deceleration * 0.5f;
+            HorizontalVelocity = Mathf.MoveTowards(HorizontalVelocity, 0, decel *  Time.deltaTime);
+        }    
         TryFLip(direction);
     }
 

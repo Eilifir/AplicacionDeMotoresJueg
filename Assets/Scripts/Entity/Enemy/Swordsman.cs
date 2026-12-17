@@ -1,5 +1,14 @@
 using UnityEngine;
 using System.Collections;
+/*---------------------------------------------------*/
+/* Este codigo tiene que encargarse de controlar     */
+/* todo lo relacionado con el Espadachin             */
+/* Deberes:                                          */
+/*  -Atacar                                          */
+/*  -Ataque especial (doble ataque)                  */
+/*                                                   */
+/* TPFinal - Federico Viel                           */
+/*---------------------------------------------------*/
 public class Swordsman : Enemy
 {
     [SerializeField] private float specialAttackCooldown;

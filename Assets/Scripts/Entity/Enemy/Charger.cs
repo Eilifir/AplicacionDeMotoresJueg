@@ -1,8 +1,18 @@
 using UnityEngine;
 using System.Collections;
 
+/*---------------------------------------------------*/
+/* Este codigo tiene que encargarse de controlar     */
+/* todo lo relacionado con el charger                */
+/* Deberes:                                          */
+/*  -Atacar                                          */
+/*  -Ataque especial (carga)                         */
+/*                                                   */
+/* TPFinal - Federico Viel                           */
+/*---------------------------------------------------*/
 public class Charger : Enemy
 {
+    //-----------------Variables-----------------//
     [SerializeField] private float chargeSpeed;
     [SerializeField] private float chargeWindUpTime;
     private Vector2 targetPos;

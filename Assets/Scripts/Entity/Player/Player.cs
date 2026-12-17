@@ -8,13 +8,11 @@ using UnityEngine.InputSystem;
 /*  -Inputs                                             */
 /*  -si esta atacando                                   */
 /*  -si esta en el suelo                                */
-/* Persona a cagar a pedos si algo sale mal: Fede       */
+/* TPFinal - Federico Viel                              */
 /*------------------------------------------------------*/
 public class Player : Entity
 {
-    #region Variables y referencias
-
-
+    #region Variables and references
     //--------------------Variables--------------------//
     [SerializeField] private float jumpStrength;
     [SerializeField] private bool hasDoubleJump;
@@ -24,17 +22,13 @@ public class Player : Entity
     [SerializeField] private InputActionReference attackInput;
     [SerializeField] private InputActionReference changeWeapon;
     //--------------------References-------------------//
-
-    [SerializeField]private InputComponent inputComp;
+    [SerializeField] UIController UiComp;
+    [SerializeField] private InputComponent inputComp;
+    [SerializeField] private AdvancedCombatController AdCombatComp;
     private Rigidbody2D rb;
     private InputActions actions;
-    [SerializeField]
-    private AdvancedCombatController AdCombatComp;
     private AnimationManager _animator;
-
-    [SerializeField] UIController UiComp;
     protected AdvancedCombatController CombatComponent;
-
     #endregion
 
     private void Start()
@@ -45,24 +39,14 @@ public class Player : Entity
         actions.changeWeapon = changeWeapon;
         rb = GetComponent<Rigidbody2D>();
         moveComp = new MovementComponent(rb,this);
-
         GameHandler.Instance.player = this;
-        
-        
         healthComp = GetComponent<HealtComponent>();
-        
         AdCombatComp.StartComponent();
-
         inputComp = new InputComponent(this, actions, moveComp, AdCombatComp);
-
         healthComp.OnEntityDamaged += OnRecievedDamage;
         healthComp.OnentityHealed += OnHeal;
-
         UiComp.Initialize(healthComp , AdCombatComp);
-
-
         _animator = new AnimationManager(AdCombatComp , GetComponent<Rigidbody2D>() , GetComponent<Animator>());
-
     }
     private void Update()
     {
@@ -75,7 +59,7 @@ public class Player : Entity
     public override void Attack(Vector2 attackdirection)
     {
         if (IsAttacking()) { return; }
-        combatComp.ChangeDir(attackdirection);
+        AdCombatComp.ChangeDir(attackdirection);
         AdCombatComp.TryAttack();
     }
 
