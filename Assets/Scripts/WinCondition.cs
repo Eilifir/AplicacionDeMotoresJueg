@@ -1,6 +1,11 @@
 using System.Collections;
 using UnityEngine;
 
+/*
+ Este es el trigger que cambia de nivel cuando llega el player
+TPFINAL Ezequiel Totaro
+ 
+ */
 public class WinCondition : MonoBehaviour
 {
     [SerializeField] Animator _animator;

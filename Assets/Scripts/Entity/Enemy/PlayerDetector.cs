@@ -35,6 +35,8 @@ public class PlayerDetector
 
     public bool IsPlayerInRange(Vector2 origin) 
     {
+        if (player == null) player = GameHandler.Instance.player;
+
 		Collider2D[] hits = Physics2D.OverlapCircleAll(origin, detectionRange, playerLayer);
 		foreach(Collider2D hit in hits)
 		{
@@ -52,8 +54,10 @@ public class PlayerDetector
         return false;
     }
     public bool IsPlayerInAttackRange(Vector2 origin) 
-    { 
-		Collider2D[] hits = Physics2D.OverlapCircleAll(origin, attackRange, playerLayer);
+    {
+        if (player == null) player = GameHandler.Instance.player;
+
+        Collider2D[] hits = Physics2D.OverlapCircleAll(origin, attackRange, playerLayer);
 		foreach(Collider2D hit in hits)
 		{
         	RaycastHit2D rayHit = Physics2D.Linecast(origin, player.transform.position, wallLayer);

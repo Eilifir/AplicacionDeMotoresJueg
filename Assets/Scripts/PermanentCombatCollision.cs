@@ -1,5 +1,10 @@
 using UnityEngine;
 
+/*
+ Colision d combate que no se autodestruye nunca (Usada para que los enemigos golpeen al tocar al 
+jugador)
+ TPFINAL Ezequiel Totaro
+ */
 public class PermanentCombatCollision : CombatCollision
 {
 

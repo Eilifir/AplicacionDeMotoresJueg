@@ -1,7 +1,11 @@
 using UnityEditor.SceneManagement;
 using UnityEngine;
 
-
+/*
+ Codigo que actualiza la animacion del player
+TPFINAL Ezequiel Totaro
+ 
+ */
 [System.Serializable]
 public class AnimationManager : IUpdatable
 {

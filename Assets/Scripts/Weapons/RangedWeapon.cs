@@ -1,6 +1,10 @@
 
 using UnityEngine;
+/*
+ Clase RangedWeapon que es el arco
 
+TPFINAL Ezequiel Totaro
+ */
 public class RangedWeapon : Weapon
 {
     [SerializeField]
@@ -34,7 +38,6 @@ public class RangedWeapon : Weapon
         position.y += 0.1f;     //para evitar que colisione de una con el suelo y se rompa
         _insProyectile.transform.position = position;
 
-        //CAMBIAR DEFAULTDIR CON LA QUE SE SOBREESCRIBA
         
         coll = _insProyectile.GetComponentInChildren<CombatCollision>();
         _insProyectile.GetComponentInChildren<CombatCollision>()._parentWeapon = this;

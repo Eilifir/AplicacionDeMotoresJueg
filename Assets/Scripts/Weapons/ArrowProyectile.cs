@@ -2,13 +2,6 @@
 
 public class ArrowProyectile : Proyectile
 {
-    
-    
-    
-    // Esto es para debug nomas
-
-    public Weapon arco;
-
 
     private void Start()
     {

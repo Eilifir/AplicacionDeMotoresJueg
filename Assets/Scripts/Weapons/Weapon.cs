@@ -1,6 +1,12 @@
 using System.Collections;
 using UnityEngine;
 
+/*
+ La clase base de las armas 
+
+    TPFINAL Ezequiel Totaro
+ 
+ */
 public abstract class Weapon : MonoBehaviour
 {
 
