@@ -115,7 +115,7 @@ MonoBehaviour:
   attackCdTimer: 2
   boundsRayDistance: 0.75
   playerDetectionRange: 3
-  edgeOffset: 0
+  edgeOffset: 0.3
   groundLayer:
     serializedVersion: 2
     m_Bits: 256
@@ -125,9 +125,12 @@ MonoBehaviour:
   playerLayer:
     serializedVersion: 2
     m_Bits: 64
-  dashDistance: 2
   arrow: {fileID: 7898755082625810444, guid: ec3a6e932f1373c4eba6a401279fda29, type: 3}
   animator: {fileID: 6914401121815256971}
+  dashSpeed: 12
+  dashDuration: 0.2
+  dashTriggerDistance: 2
+  dashCd: 5
 --- !u!95 &6914401121815256971
 Animator:
   serializedVersion: 7
@@ -181,7 +184,7 @@ BoxCollider2D:
     m_Bits: 0
   m_ExcludeLayers:
     serializedVersion: 2
-    m_Bits: 0
+    m_Bits: 8
   m_LayerOverridePriority: 0
   m_ForceSendLayers:
     serializedVersion: 2
