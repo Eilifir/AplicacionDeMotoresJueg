@@ -114,7 +114,7 @@ MonoBehaviour:
   damage: 2
   attackCdTimer: 2
   boundsRayDistance: 0.75
-  playerDetectionRange: 0.75
+  playerDetectionRange: 3
   edgeOffset: 0
   groundLayer:
     serializedVersion: 2
@@ -125,7 +125,7 @@ MonoBehaviour:
   playerLayer:
     serializedVersion: 2
     m_Bits: 64
-  dashDistance: 0
+  dashDistance: 2
   arrow: {fileID: 7898755082625810444, guid: ec3a6e932f1373c4eba6a401279fda29, type: 3}
   animator: {fileID: 6914401121815256971}
 --- !u!95 &6914401121815256971

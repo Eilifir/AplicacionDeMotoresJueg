@@ -3,53 +3,61 @@ using System.Collections;
 
 public class Archer : Enemy
 {
-    [SerializeField] float dashDistance;
+    //---------------References---------------//
     [SerializeField] GameObject arrow;
     [SerializeField] Animator animator;
-    private float dashCd = 5f;
-    private bool canDash;
-
+    //-------------Dash Variables-------------//
+    [SerializeField] private float dashSpeed = 12f;
+    [SerializeField] private float dashDuration = 0.2f;
+    [SerializeField] private float dashTriggerDistance = 2f;
+    [SerializeField] private float dashCd = 5f;
+    private bool canDash = true;
+    private bool isDashing;
+    //----------------Attack-----------------//
+    private bool isShooting;
     
     protected override void Update()
     {
+        if (isShooting || isDashing)
+        {
+            if (isShooting) StopHorizontal();
+            UpdateAnimator();
+            return;
+        }
         base.Update();
-        if(Vector2.Distance(transform.position, GameHandler.Instance.player.transform.position) < 2f && canDash)
-        {
-            BackwardDash();
-            StartCoroutine(DashCd());
-        }
-        if(Mathf.Abs(rb.linearVelocity.x) > 0.01f)
-        {
-            animator.SetBool("moving", true);
-        }
-        else
-        {
-            animator.SetBool("moving", false);
-        }
-    }
-
-    public void BackwardDash()
-    {
-        if(transform.localScale.x <0f)
-        {
-            this.GetComponent<Rigidbody2D>().AddForce(Vector2.left * 20f, ForceMode2D.Impulse);
-        }
-        else
-        {
-            this.GetComponent<Rigidbody2D>().AddForce(Vector2.left * -20f, ForceMode2D.Impulse);
-        }
+        if(canDash && Vector2.Distance(transform.position, player.transform.position) < dashTriggerDistance)
+            StartCoroutine(BackwardDash());
+        UpdateAnimator();
     }
 
     public override void Attack(Vector2 dir = default)
     {
-        if (!canAttack) return;
+        if (!canAttack || isShooting) return;
+        isShooting = true;
+        moveComp.Move(new Vector2(Mathf.Sign(player.transform.position.x - transform.position.x), 0));
+        StopHorizontal();
         animator.SetBool("Attacking", true);
         base.Attack();
     }
     
-    private IEnumerator DashCd()
+    private IEnumerator BackwardDash()
     {
         canDash = false;
+        isDashing = true;
+        float awayX = Mathf.Sign(transform.position.x - player.transform.position.x);
+        Vector2 dir = new Vector2(awayX, 0);
+        float timer = 0f;
+        while (timer < dashDuration)
+        {
+            Vector2 origin = transform.position;
+            if (boundDetection.IsWallAhead(origin, dir) || !boundDetection.IsGroundAhead(origin, dir))
+                break;
+            rb.linearVelocity = new Vector2(awayX * dashSpeed, rb.linearVelocity.y);
+            timer += Time.fixedDeltaTime;
+            yield return new WaitForFixedUpdate();
+        }
+        StopHorizontal();
+        isDashing = false;
         yield return new WaitForSeconds(dashCd);
         canDash = true;
     }
@@ -58,6 +66,16 @@ public class Archer : Enemy
         GameObject arrowSpawned = Instantiate(arrow, transform.position, Quaternion.identity);
         arrowSpawned.GetComponent<Arrow>().SetTarget(player.transform);
         animator.SetBool("Attacking", false);
+        isShooting = false;
+        currentState = EnemyState.Chase;
 
+    }
+    private void StopHorizontal()
+    {
+        rb.linearVelocity = new Vector2(0, rb.linearVelocity.y);
+    }
+    private void UpdateAnimator()
+    {
+        animator.SetBool("moving", Mathf.Abs(rb.linearVelocity.x) > 0.01f);
     }
 }
