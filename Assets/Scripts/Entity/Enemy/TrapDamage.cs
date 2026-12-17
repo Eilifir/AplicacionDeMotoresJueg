@@ -1,5 +1,6 @@
 using UnityEngine;
 
+//TPFinal - Nahuel Méndez 
 public class EnemyDamage : MonoBehaviour // El jugador va a recibir daño cada vez que lo toque
 {
     [SerializeField] private float damage;

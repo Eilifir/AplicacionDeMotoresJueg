@@ -1,6 +1,7 @@
 using System.Collections;
 using UnityEngine;
 
+//TPFinal - Nahuel Méndez 
 public class Rammus : TrapDamage
 {
     [Header ("Atributos Rammus")]
