@@ -34,9 +34,12 @@ public class Archer : Enemy
             return;
         }
         base.Update();
-        if(canDash && Vector2.Distance(transform.position, player.transform.position) < dashTriggerDistance)
-            StartCoroutine(BackwardDash());
-        UpdateAnimator();
+        if (player != null)
+        {
+            if (canDash && Vector2.Distance(transform.position, player.transform.position) < dashTriggerDistance)
+                StartCoroutine(BackwardDash());
+        }
+            UpdateAnimator();
     }
 
     public override void Attack(Vector2 dir = default)
