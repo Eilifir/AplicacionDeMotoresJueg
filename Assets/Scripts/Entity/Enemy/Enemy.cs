@@ -37,7 +37,7 @@ public class Enemy : Entity
 
     protected void Start() 
     {
-        player = GameHandler.Instance.GetPlayer();
+        player = GameHandler.Instance.player;
         rb = GetComponent<Rigidbody2D>();
         healthComp = GetComponent<HealtComponent>();
 	    moveComp = new MovementComponent(rb, this);
