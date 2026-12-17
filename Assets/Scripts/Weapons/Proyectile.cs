@@ -1,6 +1,11 @@
 
 using UnityEngine;
+/*
+ Clase base de proyectil
 
+ TPFINAL Ezequiel - Totaro
+ 
+ */
 public abstract class Proyectile : MonoBehaviour
 {
     private Vector2 Dir;

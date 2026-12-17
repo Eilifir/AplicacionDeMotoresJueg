@@ -1,10 +1,10 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 /*-------------------------------------------------------*/
-/* Este codigo tiene el deber de recibir datos de player */
-/* y convertirlos en movimiento o su debida accion       */
-/*                                                       */
-/*  Persona a cagar a pedos si no anda: Fede             */
+/* Este codigo se encarga de leer los inputs cada frame  */
+/* y llamar a los elementos suscritos a sus delegate     */
+/* y eventos                                             */
+/* TPFINAL - Ezequiel Totaro                             */
 /*-------------------------------------------------------*/
 [System.Serializable]
 

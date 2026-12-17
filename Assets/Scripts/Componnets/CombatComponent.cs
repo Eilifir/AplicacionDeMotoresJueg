@@ -3,7 +3,7 @@
 using UnityEngine;
 
 [System.Serializable]
-public abstract class CombatComponent 
+public  class CombatComponent 
 {
     [SerializeField]
     protected Weapon CurrentWeapon;
