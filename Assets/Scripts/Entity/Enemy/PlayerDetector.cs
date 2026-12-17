@@ -8,7 +8,7 @@ using UnityEngine;
 /* el y el jugador, pero despues de algunos		*/
 /* cambios quedo medio al dope, pero bueno		*/
 /* mucho trabajo cambiarlo :P					*/
-/* Persona a cagar a pedos si se rompe: Fede	*/
+/* TPFinal - Federico Viel                      */
 /*----------------------------------------------*/
 
 public class PlayerDetector

@@ -5,25 +5,23 @@ using System.Collections;
 /* haya en comun entre player y enemy, asi no  */
 /* repetimos todo 2 veces                      */
 /*                                             */
-/* -Fede                                       */
+/* TPFinal Federico Viel                       */
 /*---------------------------------------------*/
 public abstract class Entity : MonoBehaviour
 {
+    #region Variables and references
+    //--------------------Variables--------------------//
     [SerializeField] protected float speed;
-    //[SerializeField] private float damageCd;
- 
     [SerializeField] protected float verticalSpeed;
-
-    [SerializeField]protected bool canAttack = true;
-
-    [SerializeField]
-    protected MovementComponent moveComp;
-    protected CombatComponent combatComp;
-    protected HealtComponent healthComp;
+    [SerializeField] protected bool canAttack = true;
     [SerializeField] private Transform groundCheck;
-
     public float Speed => speed;
     public float VerticalSpeed => verticalSpeed;
+    //-------------------Referencias-------------------//
+    [SerializeField] protected MovementComponent moveComp;
+    protected CombatComponent combatComp;
+    protected HealtComponent healthComp; 
+    #endregion
 
     protected virtual void OnRecievedDamage(float RemainingLife)
     {

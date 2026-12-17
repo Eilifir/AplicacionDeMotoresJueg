@@ -279,7 +279,7 @@ Transform:
   m_GameObject: {fileID: 6950727738986297820}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: -1.7, z: 0}
+  m_LocalPosition: {x: 0, y: -2.16, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -466,7 +466,7 @@ BoxCollider2D:
   m_Enabled: 1
   serializedVersion: 3
   m_Density: 1
-  m_Material: {fileID: 0}
+  m_Material: {fileID: 6200000, guid: 0cf8c8c5a61480c4caa2245258371425, type: 2}
   m_IncludeLayers:
     serializedVersion: 2
     m_Bits: 0
@@ -556,17 +556,19 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 901c61d5d977ad8428129a0bb944ca17, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  speed: 10
-  damageCd: 0
+  speed: 5
   verticalSpeed: 10
   canAttack: 1
+  groundCheck: {fileID: 6993037109460706934}
   jumpStrength: 1
   hasDoubleJump: 0
   horizontal: {fileID: -1680190386980627800, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
   jump: {fileID: -2099379676528639254, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
   attackInput: {fileID: 975470847286550306, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
   changeWeapon: {fileID: 6173832461349468869, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
-  groundCheck: {fileID: 6993037109460706934}
+  UiComp:
+    LifeBar: {fileID: 94289621455897774}
+    WeaponSprite: {fileID: 2341701038872710659}
   AdCombatComp:
     CurrentWeapon: {fileID: 2326753368322914871}
     LastDir: {x: 1, y: 0}
@@ -574,9 +576,6 @@ MonoBehaviour:
     - {fileID: 5091772376541461423}
     - {fileID: 2326753368322914871}
     player: {fileID: 5427155263395429682}
-  UiComp:
-    LifeBar: {fileID: 94289621455897774}
-    WeaponSprite: {fileID: 2341701038872710659}
 --- !u!95 &1216379565497396402
 Animator:
   serializedVersion: 7
