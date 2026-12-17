@@ -14,10 +14,8 @@ public class MovementComponent : IUpdatable
     private Rigidbody2D rb;
     private Entity handEntity;
     private bool isFacingRight = true;
-
     private float Deceleration = 25;
     private float Acceleration = 50;
-
     private float HorizontalVelocity = 0;
     public MovementComponent(Rigidbody2D rb, Entity entity) 
     {
