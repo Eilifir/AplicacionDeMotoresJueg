@@ -33,7 +33,7 @@ public class Enemy : Entity
     private Vector2 patrolDirection = Vector2.right;
     [SerializeField]protected PlayerDetector playerDetector;
     protected Player player;
-    BoundsDetector boundDetection;
+    protected BoundsDetector boundDetection;
 
     protected void Start() 
     {
