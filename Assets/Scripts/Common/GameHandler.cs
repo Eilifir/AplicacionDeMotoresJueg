@@ -8,7 +8,7 @@ using UnityEngine.SceneManagement;
 /*                                                   */
 /* TPFinal - Federico Viel                           */
 /*---------------------------------------------------*/
-
+[DefaultExecutionOrder(-100)]
 public class GameHandler : MonoBehaviour
 {
     public static GameHandler Instance { private set; get; }

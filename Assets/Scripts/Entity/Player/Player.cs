@@ -31,6 +31,10 @@ public class Player : Entity
     protected AdvancedCombatController CombatComponent;
     #endregion
 
+    private void Awake()
+    {
+        GameHandler.Instance.player = this;
+    }
     private void Start()
     {
         actions.horizontal = horizontal;
@@ -39,7 +43,6 @@ public class Player : Entity
         actions.changeWeapon = changeWeapon;
         rb = GetComponent<Rigidbody2D>();
         moveComp = new MovementComponent(rb,this);
-        GameHandler.Instance.player = this;
         healthComp = GetComponent<HealtComponent>();
         AdCombatComp.StartComponent();
         inputComp = new InputComponent(this, actions, moveComp, AdCombatComp);
