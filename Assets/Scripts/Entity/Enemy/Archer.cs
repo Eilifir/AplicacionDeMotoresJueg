@@ -1,6 +1,15 @@
 using UnityEngine;
 using System.Collections;
-
+/*---------------------------------------------------*/
+/* Este codigo tiene que encargarse de controlar     */
+/* todo lo relacionado con el Arquero                */
+/* Deberes:                                          */
+/*  -Atacar                                          */
+/*  -Ataque especial (dash)                          */
+/*  -Crear las flechas                               */
+/*                                                   */
+/* TPFinal - Federico Viel                           */
+/*---------------------------------------------------*/
 public class Archer : Enemy
 {
     //---------------References---------------//

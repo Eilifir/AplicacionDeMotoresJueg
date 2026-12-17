@@ -5,7 +5,7 @@ using System.Collections;
 /* haya en comun entre player y enemy, asi no  */
 /* repetimos todo 2 veces                      */
 /*                                             */
-/* TPFinal Federico Viel                       */
+/* TPFinal - Federico Viel                     */
 /*---------------------------------------------*/
 public abstract class Entity : MonoBehaviour
 {
