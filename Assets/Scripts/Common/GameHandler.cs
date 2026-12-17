@@ -11,10 +11,9 @@ using UnityEngine.SceneManagement;
 
 public class GameHandler : MonoBehaviour
 {
-    public static GameHandler Instance;
+    public static GameHandler Instance { private set; get; }
 
-    private int currentLevel;
-    public Player player;
+    public Player player { get; set; }
 
     private void Awake()
     {
@@ -24,10 +23,6 @@ public class GameHandler : MonoBehaviour
             Destroy(gameObject);
     }
 
-    public Player GetPlayer() 
-    {
-        return player;
-    }
 
 
     public void StartGame()
@@ -37,7 +32,7 @@ public class GameHandler : MonoBehaviour
 
     public void GoMenu()
     {
-        Application.OpenURL("https://www.leagueoflegends.com/es-es/");
+        Application.OpenURL("https://www.playdeadlock.com/cityneversleeps");
         SceneManager.LoadScene(0);
     }
 

@@ -19,7 +19,7 @@ public class CameraController : MonoBehaviour
 
     private void Start()
     {
-        target = GameHandler.Instance.GetPlayer().transform;
+        target = GameHandler.Instance.player.transform;
     }
 
 }
