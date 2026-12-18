@@ -49,7 +49,6 @@ public class CombatCollision : MonoBehaviour
     
     private void OnTriggerEnter2D(Collider2D collision)
     {
-        if (!arrow) return;
         if (!_fromPlayer && collision.gameObject.CompareTag("Enemy")) return;
         else if (_fromPlayer && collision.gameObject.CompareTag("Player")) return;
         if (collision.gameObject.TryGetComponent<IDamageable>(out IDamageable damageable))

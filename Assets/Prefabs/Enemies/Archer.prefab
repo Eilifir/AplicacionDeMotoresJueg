@@ -165,8 +165,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5fac65fe2e1fd0746a83c2c7d2f77c20, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  CurrentLife: 0
-  MaxLife: 0
+  CurrentLife: 5
+  MaxLife: 5
   CdTime: 0.5
 --- !u!61 &2098926484324239020
 BoxCollider2D:
